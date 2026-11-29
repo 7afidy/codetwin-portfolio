@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Directions design — Dashboards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#EDEEF0; --surface:#FFFFFF; --surface2:#F7F7F5; --ink:#171A21; --muted:#5C6470; --line:#D9DCE1;
+    --page-accent:#171A21;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+  button{font-family:inherit;min-height:44px;cursor:pointer}
+  a{min-height:44px}
+
+  /* ---------- Page chrome ---------- */
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px 120px}
+  .intro{padding:34px 4px 8px;max-width:760px}
+  .intro h1{font-size:clamp(26px,4.5vw,40px);line-height:1.12;margin:0 0 10px;font-weight:800;letter-spacing:-.02em}
+  .intro p{margin:0;color:var(--muted);font-size:16px;line-height:1.6}
+  .intro p strong{color:var(--ink)}
+  .howto{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+  .howto span{font-size:13px;font-weight:600;background:var(--surface);border:1px solid var(--line);padding:8px 12px;border-radius:999px;color:var(--muted)}
+  .howto span b{color:var(--ink)}
+
+  .switcher{position:sticky;top:10px;z-index:50;margin:22px 0 8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px;display:flex;gap:6px;box-shadow:0 8px 24px rgba(15,20,30,.08)}
+  .switcher button{flex:1;border:0;background:transparent;color:var(--muted);font-weight:700;font-size:13.5px;border-radius:9px;padding:10px 6px;line-height:1.25}
+  .switcher button small{display:block;font-weight:500;font-size:11px;opacity:.75;margin-top:2px}
+  .switcher button[aria-pressed="true"]{background:var(--page-accent);color:#fff}
+
+  .panel{margin-top:34px;scroll-margin-top:96px}
+  .panel-head{display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px;margin-bottom:14px;padding:0 2px}
+  .letter{width:52px;height:52px;flex:0 0 52px;border-radius:14px;display:grid;place-items:center;font-size:24px;font-weight:800;color:#fff}
+  .letter-a{background:#111827}
+  .letter-b{background:#B08D57}
+  .letter-c{background:#0F766E}
+  .panel-head h2{margin:0;font-size:clamp(21px,3vw,27px);font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .pick-badge{font-size:12px;font-weight:700;background:#DCFCE7;color:#15803D;border:1px solid #86EFAC;border-radius:999px;padding:4px 11px;letter-spacing:.01em}
+  .panel-head .desc{margin:4px 0 0;color:var(--muted);font-size:14.5px;line-height:1.55;max-width:640px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .tags span{font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:5px 10px}
+  .choose{margin-left:auto}
+  .choose button{border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-weight:700;font-size:14px;border-radius:10px;padding:11px 18px}
+  .panel.selected .choose button{background:#15803D;border-color:#15803D;color:#fff}
+  .panel.selected .frame{outline:3px solid #15803D;outline-offset:3px}
+  .caption{margin:12px 2px 0;font-size:14px;line-height:1.6;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 16px}
+  .caption strong{color:var(--ink)}
+
+  .frame{border-radius:18px;overflow:hidden;box-shadow:0 18px 44px rgba(15,20,30,.14)}
+
+  /* ---------- Structure commune B / C ---------- */
+  .dash{display:grid;grid-template-columns:196px 1fr;min-height:560px;text-align:left}
+  .side{padding:18px 12px;display:flex;flex-direction:column;gap:2px}
+  .brand{display:flex;align-items:center;gap:10px;padding:2px 8px 16px}
+  .brand-mark{width:34px;height:34px;flex:0 0 34px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:15px}
+  .brand b{font-size:14.5px;line-height:1.2;display:block}
+  .brand small{font-size:11px;opacity:.65;display:block;margin-top:1px}
+  .nav-item{display:flex;align-items:center;gap:10px;padding:10px 10px;border-radius:9px;font-size:13.5px;font-weight:500;text-decoration:none;min-height:40px}
+  .nav-item svg{width:17px;height:17px;flex:0 0 17px}
+  .nav-item .pill{margin-left:auto;font-size:11px;font-weight:700;border-radius:999px;padding:2px 7px}
+  .side-foot{margin-top:auto;padding:12px 10px 2px;font-size:11.5px;line-height:1.5;opacity:.65;border-top:1px solid}
+  .main{padding:0 0 18px;min-width:0}
+  .topbar{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid}
+  .topbar h3{margin:0;font-size:17px}
+  .topbar .date{font-size:12px;opacity:.65}
+  .search{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12.5px;padding:8px 12px;border-radius:9px;min-width:0}
+  .search svg{width:15px;height:15px;flex:0 0 15px}
+  .avatar{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700}
+  .content{padding:18px 20px 0}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .stat{padding:14px 15px}
+  .stat .lbl{font-size:11.5px;font-weight:600;display:flex;align-items:center;gap:7px}
+  .stat .lbl svg{width:15px;height:15px}
+  .stat .val{font-size:clamp(19px,2.4vw,24px);font-weight:800;margin-top:7px;letter-spacing:-.01em;white-space:nowrap}
+  .stat .sub{font-size:11.5px;margin-top:3px}
+  .chartblock{margin-top:12px;padding:14px 15px 10px}
+  .chartblock .ct{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;font-weight:600}
+  .chartblock .ct span{font-size:11.5px;font-weight:500;opacity:.65}
+  .bars{display:flex;align-items:flex-end;gap:8px;height:64px;margin-top:12px}
+  .bar{flex:1;border-radius:5px 5px 2px 2px;position:relative}
+  .bar i{position:absolute;left:50%;transform:translateX(-50%);bottom:-19px;font-style:normal;font-size:10.5px;opacity:.6}
+  .bars-wrap{padding-bottom:20px}
+  .cols{display:grid;grid-template-columns:1fr 1.25fr;gap:12px;margin-top:12px}
+  .box{padding:15px}
+  .box h4{margin:0 0 4px;font-size:13.5px;display:flex;align-items:center;gap:8px}
+  .box h4 svg{width:16px;height:16px}
+  .box .hint{font-size:11.5px;opacity:.65;margin:0 0 10px}
+  .alert-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid}
+  .alert-row:last-child{border-bottom:0;padding-bottom:2px}
+  .dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%}
+  .dot.red{background:#DC2626}.dot.orange{background:#EA580C}.dot.amber{background:#D97706}
+  .alert-row .pname{font-size:13px;font-weight:600;line-height:1.3}
+  .alert-row .pdate{font-size:11.5px;opacity:.65}
+  .alert-row .days{margin-left:auto;font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap}
+  .days.red{background:#FEE2E2;color:#B91C1C}.days.orange{background:#FFEDD5;color:#C2410C}.days.amber{background:#FEF3C7;color:#B45309}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{font-size:11px;text-align:left;padding:6px 6px;font-weight:600}
+  td{padding:8px 6px;border-top:1px solid}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .stock-ok{font-weight:600}
+  .stock-low{font-weight:700;color:#D97706}
+  .stock-out{font-weight:700;color:#DC2626}
+
+  /* ================================================================
+     STYLE A : Efferd — Clair (glassmorphism léger, choix retenu)
+     ================================================================ */
+  .mock-a{
+    font-family:Inter,system-ui,sans-serif;color:#111827;padding:14px;
+    background:
+      radial-gradient(640px 320px at 12% -4%, #DBEAFE 0%, rgba(219,234,254,0) 62%),
+      radial-gradient(560px 320px at 88% 6%, #EDE9FE 0%, rgba(237,233,254,0) 62%),
+      radial-gradient(700px 420px at 50% 108%, #FFEDD5 0%, rgba(255,237,213,0) 62%),
+      #F7F7F8;
+  }
+  .glass{
+    background:rgba(255,255,255,.62);
+    -webkit-backdrop-filter:blur(14px) saturate(1.4);
+    backdrop-filter:blur(14px) saturate(1.4);
+    border:1px solid rgba(255,255,255,.8);
+    box-shadow:0 8px 24px rgba(15,23,42,.06);
+    border-radius:18px;
+  }
+  .a-shell{display:grid;grid-template-columns:204px 1fr;gap:14px;align-items:start}
+  .a-side{padding:16px 12px;display:flex;flex-direction:column;gap:2px;position:sticky;top:14px}
+  .a-brand{display:flex;align-items:center;gap:10px;padding:0 6px 12px}
+  .a-logo{width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:#111827;color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
+  .a-brand b{font-size:14.5px;display:block;line-height:1.2}
+  .a-brand small{font-size:11px;color:#6B7280;display:block}
+  .a-switch{margin:0 2px 14px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.75);border:1px solid rgba(17,24,39,.08);border-radius:11px;padding:8px 10px;font-size:12.5px;font-weight:600}
+  .a-switch .cdot{width:22px;height:22px;flex:0 0 22px;border-radius:50%;background:linear-gradient(135deg,#22C55E,#0EA5E9)}
+  .a-switch span{color:#6B7280;font-weight:500;margin-left:auto;font-size:11px}
+  .a-navlabel{font-size:10.5px;font-weight:700;letter-spacing:.09em;color:#9CA3AF;padding:4px 10px 6px;text-transform:uppercase}
+  .a-nav{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;font-size:13.5px;font-weight:500;color:#374151;text-decoration:none;min-height:40px}
+  .a-nav svg{width:17px;height:17px;flex:0 0 17px;stroke:#6B7280}
+  .a-nav.active{background:#111827;color:#fff;font-weight:600;box-shadow:0 6px 16px rgba(17,24,39,.22)}
+  .a-nav.active svg{stroke:#fff}
+  .a-nav .pill{margin-left:auto;font-size:11px;font-weight:700;border-radius:999px;padding:2px 7px;background:#FEE2E2;color:#B91C1C}
+  .a-nav.active .pill{background:#DC2626;color:#fff}
+  .a-sidecard{margin-top:16px;background:rgba(17,24,39,.045);border:1px solid rgba(17,24,39,.06);border-radius:13px;padding:12px;font-size:12px;line-height:1.55;color:#4B5563}
+  .a-sidecard b{color:#111827;display:block;font-size:12.5px;margin-bottom:2px}
+  .a-sidecard .go{color:#16A34A;font-weight:700}
+  .a-user{margin-top:12px;padding:10px 8px 2px;border-top:1px solid rgba(17,24,39,.07);display:flex;align-items:center;gap:9px}
+  .a-user .avatar{background:#111827;color:#fff}
+  .a-user b{font-size:12.5px;display:block;line-height:1.25}
+  .a-user small{font-size:11px;color:#6B7280;display:block}
+  .a-main{min-width:0;display:flex;flex-direction:column;gap:14px}
+  .a-topbar{display:flex;align-items:center;gap:10px;padding:13px 16px;flex-wrap:wrap}
+  .a-topbar h3{margin:0;font-size:16.5px;font-weight:700}
+  .a-topbar .date{font-size:12px;color:#6B7280;margin-top:1px}
+  .a-top-actions{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .a-pillbtn{font-size:12.5px;font-weight:600;background:rgba(255,255,255,.8);border:1px solid rgba(17,24,39,.09);color:#374151;border-radius:999px;padding:8px 13px;display:inline-flex;align-items:center;gap:7px}
+  .a-pillbtn svg{width:14px;height:14px;stroke:#6B7280}
+  .a-pillbtn.green{background:#16A34A;border-color:#16A34A;color:#fff}
+  .a-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .a-stat{padding:15px 16px}
+  .a-stat .lbl{font-size:12px;font-weight:500;color:#6B7280}
+  .a-stat .val{font-size:clamp(20px,2.3vw,25px);font-weight:800;letter-spacing:-.02em;margin-top:6px;white-space:nowrap}
+  .a-stat .delta{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:11.5px;font-weight:600;color:#4B5563}
+  .dpill{font-size:11px;font-weight:700;border-radius:999px;padding:2.5px 8px;white-space:nowrap}
+  .dpill.up{background:#DCFCE7;color:#15803D}
+  .dpill.down{background:#FEE2E2;color:#B91C1C}
+  .dpill.warn{background:#FEF3C7;color:#B45309}
+  .a-grid{display:grid;grid-template-columns:1fr 296px;gap:14px;align-items:start}
+  .a-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+  .a-card{padding:16px}
+  .a-card .ct{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .a-card .ct b{font-size:14px}
+  .a-card .ct span{font-size:12px;color:#6B7280}
+  .a-card .ct .total{font-size:13px;font-weight:700;color:#111827}
+  .a-card .ct .total em{font-style:normal;color:#16A34A;font-weight:700}
+  .a-chart{width:100%;height:auto;display:block;margin-top:8px}
+  .insights p{font-size:15.5px;line-height:1.55;color:#374151;margin:10px 0 12px}
+  .insights p strong{color:#111827}
+  .insights .cta{display:inline-flex;align-items:center;gap:8px;background:#16A34A;color:#fff;font-weight:600;font-size:13px;border:0;border-radius:999px;padding:10px 16px;min-height:40px}
+  .tp-row{display:grid;grid-template-columns:132px 1fr 74px;align-items:center;gap:10px;padding:7px 0;font-size:12.5px}
+  .tp-row .tp-name{font-weight:500;color:#374151;line-height:1.3}
+  .tp-track{height:9px;background:rgba(17,24,39,.07);border-radius:999px;overflow:hidden}
+  .tp-fill{height:100%;background:#16A34A;border-radius:999px}
+  .tp-row .tp-val{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .gauge-wrap{display:flex;justify-content:center;padding:6px 0 2px}
+  .rayon{margin-top:10px}
+  .rayon-row{display:flex;justify-content:space-between;font-size:12px;color:#4B5563;margin-top:9px}
+  .rayon-row b{color:#111827;font-variant-numeric:tabular-nums}
+  .rayon-track{height:7px;background:rgba(17,24,39,.07);border-radius:999px;overflow:hidden;margin-top:4px}
+  .rayon-fill{height:100%;background:#111827;border-radius:999px}
+  .donut-wrap{display:flex;justify-content:center;padding-top:6px}
+  .legend{margin-top:10px;display:flex;flex-direction:column;gap:7px}
+  .legend-row{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#4B5563}
+  .legend-row b{margin-left:auto;color:#111827;font-variant-numeric:tabular-nums}
+  .mock-a .alert-row{border-color:rgba(17,24,39,.07)}
+  .mock-a .alert-row .pdate{color:#6B7280}
+  .mock-a .box h4 svg{stroke:#16A34A}
+  .mock-a .box .hint{color:#6B7280}
+  .mock-a th{color:#6B7280;border-bottom:1.5px solid rgba(17,24,39,.1)}
+  .mock-a td{border-color:rgba(17,24,39,.06);color:#1F2937}
+
+  /* ---------- STYLE B : Clair premium ---------- */
+  .mock-b{background:#FBF8F1;color:#2B2620;font-family:Inter,system-ui,sans-serif}
+  .mock-b .side{background:#FFFFFF;border-right:1px solid #E9E1D2}
+  .mock-b .brand-mark{background:#B08D57;color:#fff;font-family:Fraunces,serif}
+  .mock-b .brand b{font-family:Fraunces,Georgia,serif;font-size:15.5px}
+  .mock-b .brand small{color:#9A8B6F}
+  .mock-b .nav-item{color:#6E6252;border-radius:6px}
+  .mock-b .nav-item svg{stroke:#A08C66}
+  .mock-b .nav-item.active{background:#F5EEDF;color:#7A5E2E;font-weight:600;box-shadow:inset 3px 0 0 #B08D57}
+  .mock-b .nav-item .pill{background:#B08D57;color:#fff}
+  .mock-b .side-foot{color:#9A8B6F;border-color:#EDE5D3}
+  .mock-b .topbar{border-color:#E9E1D2;background:#fff}
+  .mock-b .topbar h3{font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600}
+  .mock-b .topbar .date{color:#9A8B6F}
+  .mock-b .search{background:#FBF8F1;color:#9A8B6F;border:1px solid #E9E1D2;border-radius:6px}
+  .mock-b .search svg{stroke:#A08C66}
+  .mock-b .avatar{background:#2B2620;color:#E9D9B8}
+  .mock-b .stat,.mock-b .chartblock,.mock-b .box{background:#fff;border:1px solid #E9E1D2;border-radius:8px;box-shadow:0 1px 3px rgba(120,95,50,.05)}
+  .mock-b .stat .lbl{color:#9A8B6F;text-transform:uppercase;letter-spacing:.07em;font-size:10.5px}
+  .mock-b .stat .lbl svg{stroke:#B08D57}
+  .mock-b .stat .val{font-family:Fraunces,Georgia,serif;font-weight:600}
+  .mock-b .stat .sub{color:#7A8B5A}
+  .mock-b .stat .sub.warn{color:#B45309}
+  .mock-b .stat .sub.bad{color:#B91C1C}
+  .mock-b .bar{background:#D8C49A;border-radius:3px 3px 1px 1px}
+  .mock-b .bar.hot{background:#B08D57}
+  .mock-b .bar i{color:#9A8B6F}
+  .mock-b .chartblock .ct{font-family:Fraunces,Georgia,serif;font-size:14.5px}
+  .mock-b .chartblock .ct span{font-family:Inter,sans-serif;color:#9A8B6F}
+  .mock-b .box h4{font-family:Fraunces,Georgia,serif;font-size:15px;font-weight:600}
+  .mock-b .box h4 svg{stroke:#B08D57}
+  .mock-b .box .hint{color:#9A8B6F}
+  .mock-b .alert-row{border-color:#F0E8D8}
+  .mock-b .alert-row .pdate{color:#9A8B6F}
+  .mock-b th{color:#9A8B6F;text-transform:uppercase;letter-spacing:.06em;border-bottom:1.5px solid #E9E1D2}
+  .mock-b td{border-color:#F0E8D8;color:#4A4234}
+
+  /* ---------- STYLE C : Couleur par système ---------- */
+  .mock-c{background:#F2F7F5;color:#14332C;font-family:Inter,system-ui,sans-serif}
+  .mock-c .side{background:#E4F1EC;color:#14332C;border-right:1px solid #CBE3D9}
+  .mock-c .brand-mark{background:#0F766E;color:#fff}
+  .mock-c .brand b{color:#14332C}
+  .mock-c .brand small{color:#5F7A71}
+  .mock-c .nav-item{color:#2C4A41;border-radius:999px}
+  .mock-c .nav-item svg{stroke:#0F766E}
+  .mock-c .nav-item.active{background:#14B8A6;color:#fff;font-weight:700}
+  .mock-c .nav-item.active svg{stroke:#fff}
+  .mock-c .nav-item .pill{background:#F59E0B;color:#231a00}
+  .mock-c .side-foot{color:#5F7A71;border-color:#CBE3D9}
+  .mock-c .topbar{border-color:#DCEAE4;background:#fff}
+  .mock-c .topbar .date{color:#5F7A71}
+  .mock-c .search{background:#EFF6F3;color:#5F7A71;border-radius:999px;border:1px solid #DCEAE4}
+  .mock-c .search svg{stroke:#0F766E}
+  .mock-c .avatar{background:#0F766E;color:#fff}
+  .mock-c .stat,.mock-c .chartblock,.mock-c .box{background:#fff;border:1px solid #DCEAE4;border-radius:18px;box-shadow:0 2px 8px rgba(12,59,50,.05)}
+  .mock-c .stat .lbl{color:#5F7A71}
+  .mock-c .stat .lbl .chip{width:24px;height:24px;border-radius:8px;display:grid;place-items:center}
+  .mock-c .stat .lbl .chip svg{width:14px;height:14px}
+  .chip-teal{background:#CCFBF1}.chip-teal svg{stroke:#0F766E}
+  .chip-blue{background:#DBEAFE}.chip-blue svg{stroke:#2563EB}
+  .chip-amber{background:#FEF3C7}.chip-amber svg{stroke:#B45309}
+  .chip-red{background:#FEE2E2}.chip-red svg{stroke:#B91C1C}
+  .mock-c .stat .val{color:#0C3B32}
+  .mock-c .stat .sub{color:#0F766E;font-weight:600}
+  .mock-c .stat .sub.warn{color:#B45309}
+  .mock-c .stat .sub.bad{color:#B91C1C}
+  .mock-c .bar{background:#5EEAD4;border-radius:6px 6px 2px 2px}
+  .mock-c .bar.hot{background:#0F766E}
+  .mock-c .bar i{color:#5F7A71}
+  .mock-c .chartblock .ct span{color:#5F7A71}
+  .mock-c .box h4 svg{stroke:#0F766E}
+  .mock-c .box .hint{color:#5F7A71}
+  .mock-c .alert-row{border-color:#E4EFEA}
+  .mock-c .alert-row .pdate{color:#5F7A71}
+  .mock-c th{color:#5F7A71;border-bottom:2px solid #DCEAE4}
+  .mock-c td{border-color:#E4EFEA;color:#2C4A41}
+
+  /* ---------- Résumé comparatif ---------- */
+  .summary{margin-top:44px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .summary h2{margin:0 0 6px;font-size:20px;font-weight:800}
+  .summary p{margin:0 0 16px;color:var(--muted);font-size:14.5px;line-height:1.6}
+  .sum-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .sum-card{border:1px solid var(--line);border-radius:12px;padding:15px;background:var(--surface2)}
+  .sum-card b{font-size:14.5px;display:block;margin-bottom:5px}
+  .sum-card span{font-size:13px;color:var(--muted);line-height:1.55;display:block}
+
+  /* ---------- Barre de choix ---------- */
+  .choicebar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;max-width:760px;margin:0 auto;background:#14532D;color:#ECFDF5;border-radius:14px;padding:14px 18px;display:none;align-items:center;gap:12px;box-shadow:0 16px 40px rgba(10,40,20,.35);font-size:14.5px;line-height:1.5}
+  .choicebar.show{display:flex}
+  .choicebar b{white-space:nowrap}
+  .choicebar button{margin-left:auto;flex:0 0 auto;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:9px;padding:9px 14px;font-weight:600;font-size:13px}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1020px){
+    .a-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:900px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .a-stats{grid-template-columns:repeat(2,1fr)}
+    .cols{grid-template-columns:1fr}
+    .sum-grid{grid-template-columns:1fr}
+    .choose{margin-left:0}
+  }
+  @media (max-width:680px){
+    .dash{grid-template-columns:1fr;min-height:0}
+    .side{flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px}
+    .brand{padding:0 8px 0 2px}
+    .brand small{display:none}
+    .nav-item{padding:8px 11px;font-size:12.5px;gap:7px}
+    .nav-item .pill{display:none}
+    .side-foot{display:none}
+    .topbar{padding:12px 14px;flex-wrap:wrap}
+    .search{display:none}
+    .content{padding:14px 12px 0}
+    .switcher button small{display:none}
+    .choicebar{flex-wrap:wrap}
+    /* Panneau A en mobile */
+    .mock-a{padding:9px}
+    .a-shell{grid-template-columns:1fr}
+    .a-side{position:static;flex-direction:row;flex-wrap:wrap;align-items:center;padding:11px}
+    .a-brand{padding:0 6px 0 0}
+    .a-brand small{display:none}
+    .a-switch{display:none}
+    .a-navlabel,.a-sidecard{display:none}
+    .a-nav{padding:8px 10px;font-size:12.5px;gap:7px}
+    .a-nav .pill{display:none}
+    .a-user{display:none}
+    .a-top-actions .searchpill{display:none}
+    .tp-row{grid-template-columns:104px 1fr 66px}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<!-- Icônes SVG réutilisées -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v10H2z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="6.5" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-8"/><path d="M22 20H2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17.5v.5"/></symbol>
+  <symbol id="i-coins" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M14.5 5.6a6 6 0 1 1-8.9 8.9"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14"/><path d="M19 5L5 19"/></symbol>
+</svg>
+
+<div class="wrap">
+
+  <header class="intro">
+    <h1>Quelle direction design pour vos dashboards&nbsp;?</h1>
+    <p>Le <strong>même écran ParaPharma Manager</strong> — mêmes chiffres, mêmes alertes, même stock — rendu dans <strong>3 styles différents</strong>. La direction <strong>A « Efferd — Clair »</strong> est déjà <strong>retenue</strong> ; les styles B et C restent affichés pour la comparaison finale avant l'upgrade de ParaPharma Manager et Clinique Manager.</p>
+    <div class="howto">
+      <span><b>A.</b> Efferd — Clair : choix retenu ✓</span>
+      <span><b>B.</b> Clair premium (doré)</span>
+      <span><b>C.</b> Couleur par système</span>
+    </div>
+  </header>
+
+  <nav class="switcher" aria-label="Aller à un style">
+    <button type="button" data-view="all" aria-pressed="true">Tout voir<small>Comparer les 3</small></button>
+    <button type="button" data-view="a" aria-pressed="false">Style A<small>Efferd — Clair · retenu</small></button>
+    <button type="button" data-view="b" aria-pressed="false">Style B<small>Clair premium</small></button>
+    <button type="button" data-view="c" aria-pressed="false">Style C<small>Couleur par système</small></button>
+  </nav>
+
+  <!-- ================= STYLE A : EFFERD — CLAIR ================= -->
+  <section class="panel selected" id="panel-a" data-panel="a">
+    <div class="panel-head">
+      <div class="letter letter-a">A</div>
+      <div>
+        <h2>Efferd — Clair <span class="pick-badge">✓ Choix retenu</span></h2>
+        <p class="desc">La structure du dashboard Efferd — barre latérale, cartes de stats avec écarts en pastilles, grand graphique, jauge et aperçus — rendue <strong>en clair</strong> : fond blanc-gris lumineux, cartes en verre dépoli (glassmorphism) sur un halo pastel, texte sombre, un seul accent vert.</p>
+        <div class="tags"><span>Fond clair #F7F7F8</span><span>Cartes glass / flou</span><span>Accent vert #16A34A</span><span>Layout type Efferd</span></div>
+      </div>
+      <div class="choose"><button type="button" data-choose="Style A — Efferd Clair">✓ Choix retenu</button></div>
+    </div>
+
+    <div class="frame">
+      <div class="mock-a">
+        <div class="a-shell">
+
+          <aside class="a-side glass">
+            <div class="a-brand"><div class="a-logo">P</div><div><b>ParaPharma</b><small>MANAGER</small></div></div>
+            <div class="a-switch"><span class="cdot"></span>Pharmacie Al Manar<span>Dakhla</span></div>
+            <div class="a-navlabel">Menu</div>
+            <a class="a-nav active" href="#panel-a" onclick="return false"><svg><use href="#i-grid"/></svg>Dashboard</a>
+            <a class="a-nav" href="#panel-a" onclick="return false"><svg><use href="#i-cart"/></svg>Caisse</a>
+            <a class="a-nav" href="#panel-a" onclick="return false"><svg><use href="#i-box"/></svg>Stock<span class="pill">1</span></a>
+            <a class="a-nav" href="#panel-a" onclick="return false"><svg><use href="#i-truck"/></svg>Fournisseurs</a>
+            <a class="a-nav" href="#panel-a" onclick="return false"><svg><use href="#i-chart"/></svg>Rapports</a>
+            <div class="a-sidecard"><b>Alertes stock</b>10 produits expirent dans moins de 90 jours, dont 3 dans moins de 30 jours.<br><span class="go">Voir les alertes →</span></div>
+            <div class="a-user"><div class="avatar">AM</div><div><b>Pharmacie Al Manar</b><small>Owner — Connecté</small></div></div>
+          </aside>
+
+          <div class="a-main">
+            <div class="a-topbar glass">
+              <div><h3>Bonjour, Pharmacie Al Manar</h3><div class="date">Dimanche 29 novembre 2026</div></div>
+              <div class="a-top-actions">
+                <span class="a-pillbtn searchpill"><svg><use href="#i-search"/></svg>Rechercher…</span>
+                <span class="a-pillbtn">7 derniers jours</span>
+                <span class="a-pillbtn green">+ Nouvelle vente</span>
+              </div>
+            </div>
+
+            <div class="a-stats">
+              <div class="a-stat glass"><div class="lbl">Ventes du jour</div><div class="val">1 341 DH</div><div class="delta"><span class="dpill up">▲ 12 %</span> vs hier · 38 ventes</div></div>
+              <div class="a-stat glass"><div class="lbl">CA 7 jours</div><div class="val">11 588 DH</div><div class="delta"><span class="dpill up">▲ 8 %</span> vs semaine préc.</div></div>
+              <div class="a-stat glass"><div class="lbl">Expirations &lt; 90 jours</div><div class="val">10 produits</div><div class="delta"><span class="dpill down">3 critiques</span> à moins de 30 jours</div></div>
+              <div class="a-stat glass"><div class="lbl">Ruptures</div><div class="val">1 produit</div><div class="delta"><span class="dpill warn">À recommander</span> aujourd'hui</div></div>
+            </div>
+
+            <div class="a-grid">
+              <div class="a-col">
+                <div class="a-card glass">
+                  <div class="ct"><b>Ventes — 7 derniers jours</b><span class="total">Total : 11 588 DH · <em>▲ 8 %</em></span></div>
+                  <svg class="a-chart" viewBox="0 0 640 248" role="img" aria-label="Courbe des ventes sur 7 jours, total 11 588 DH">
+                    <defs>
+                      <linearGradient id="agrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#16A34A" stop-opacity=".26"/>
+                        <stop offset="100%" stop-color="#16A34A" stop-opacity="0"/>
+                      </linearGradient>
+                    </defs>
+                    <g font-size="11" fill="#6B7280" font-family="Inter,sans-serif">
+                      <text x="46" y="9">DH</text>
+                      <text x="38" y="20" text-anchor="end">2 500</text>
+                      <text x="38" y="56" text-anchor="end">2 000</text>
+                      <text x="38" y="92" text-anchor="end">1 500</text>
+                      <text x="38" y="128" text-anchor="end">1 000</text>
+                      <text x="38" y="164" text-anchor="end">500</text>
+                      <text x="38" y="200" text-anchor="end">0</text>
+                    </g>
+                    <g stroke="#111827" stroke-opacity=".07">
+                      <line x1="46" y1="16" x2="628" y2="16"/><line x1="46" y1="52" x2="628" y2="52"/><line x1="46" y1="88" x2="628" y2="88"/><line x1="46" y1="124" x2="628" y2="124"/><line x1="46" y1="160" x2="628" y2="160"/>
+                    </g>
+                    <line x1="46" y1="196" x2="628" y2="196" stroke="#111827" stroke-opacity=".16"/>
+                    <path d="M70,101 C110,93 120,88 160,85 C200,82 220,106 250,111 C280,116 310,80 340,72 C370,64 400,55 430,49 C460,43 490,27 520,20 C550,13 580,86 610,99 L610,196 L70,196 Z" fill="url(#agrad)"/>
+                    <path d="M70,101 C110,93 120,88 160,85 C200,82 220,106 250,111 C280,116 310,80 340,72 C370,64 400,55 430,49 C460,43 490,27 520,20 C550,13 580,86 610,99" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"/>
+                    <g fill="#fff" stroke="#16A34A" stroke-width="2">
+                      <circle cx="70" cy="101" r="3.5"/><circle cx="160" cy="85" r="3.5"/><circle cx="250" cy="111" r="3.5"/><circle cx="340" cy="72" r="3.5"/><circle cx="430" cy="49" r="3.5"/><circle cx="520" cy="20" r="4"/><circle cx="610" cy="99" r="3.5"/>
+                    </g>
+                    <text x="520" y="9" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111827" font-family="Inter,sans-serif">2 447 DH</text>
+                    <g font-size="11" fill="#6B7280" font-family="Inter,sans-serif" text-anchor="middle">
+                      <text x="70" y="218">Lun</text><text x="160" y="218">Mar</text><text x="250" y="218">Mer</text><text x="340" y="218">Jeu</text><text x="430" y="218">Ven</text><text x="520" y="218">Sam</text><text x="610" y="218">Dim</text>
+                    </g>
+                    <text x="610" y="236" text-anchor="end" font-size="10.5" fill="#9CA3AF" font-family="Inter,sans-serif">Aujourd'hui (Dim) : 1 341 DH</text>
+                  </svg>
+                </div>
+
+                <div class="a-card glass insights">
+                  <div class="ct"><b>Aperçus</b><span>Analyse automatique de vos ventes</span></div>
+                  <p>Les ventes de <strong>vitamines</strong> ont progressé de <strong>18 %</strong> cette semaine. <strong>3 produits expirent dans moins de 30 jours</strong> — mettez-les en avant en caisse pour les écouler avant péremption.</p>
+                  <button type="button" class="cta">Voir les rapports</button>
+                </div>
+
+                <div class="a-card glass">
+                  <div class="ct"><b>Top produits vendus</b><span>7 derniers jours · en DH</span></div>
+                  <div style="margin-top:8px">
+                    <div class="tp-row"><span class="tp-name">Vitamine C 1000 mg</span><div class="tp-track"><div class="tp-fill" style="width:100%"></div></div><span class="tp-val">2 340 DH</span></div>
+                    <div class="tp-row"><span class="tp-name">Crème solaire SPF 50</span><div class="tp-track"><div class="tp-fill" style="width:81%"></div></div><span class="tp-val">1 890 DH</span></div>
+                    <div class="tp-row"><span class="tp-name">Paracétamol 500 mg</span><div class="tp-track"><div class="tp-fill" style="width:54%"></div></div><span class="tp-val">1 260 DH</span></div>
+                    <div class="tp-row"><span class="tp-name">Huile d'argan bio</span><div class="tp-track"><div class="tp-fill" style="width:46%"></div></div><span class="tp-val">1 080 DH</span></div>
+                    <div class="tp-row"><span class="tp-name">Sérum vitamine C</span><div class="tp-track"><div class="tp-fill" style="width:40%"></div></div><span class="tp-val">945 DH</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="a-col">
+                <div class="a-card glass">
+                  <div class="ct"><b>Objectif du mois</b><span>Novembre</span></div>
+                  <div class="gauge-wrap">
+                    <svg width="148" height="148" viewBox="0 0 140 140" role="img" aria-label="Objectif du mois atteint à 70 pour cent">
+                      <circle cx="70" cy="70" r="56" fill="none" stroke="rgba(17,24,39,.08)" stroke-width="12"/>
+                      <circle cx="70" cy="70" r="56" fill="none" stroke="#16A34A" stroke-width="12" stroke-linecap="round" stroke-dasharray="246.3 105.6" transform="rotate(-90 70 70)"/>
+                      <text x="70" y="72" text-anchor="middle" font-size="25" font-weight="800" fill="#111827" font-family="Inter,sans-serif">70 %</text>
+                      <text x="70" y="90" text-anchor="middle" font-size="10.5" fill="#6B7280" font-family="Inter,sans-serif">de l'objectif</text>
+                    </svg>
+                  </div>
+                  <div class="ct" style="justify-content:center"><span style="text-align:center">CA du mois : <strong style="color:#111827">34 820 DH</strong> / 50 000 DH</span></div>
+                  <div class="rayon">
+                    <div class="rayon-row"><span>Soins &amp; beauté</span><b>78 %</b></div><div class="rayon-track"><div class="rayon-fill" style="width:78%"></div></div>
+                    <div class="rayon-row"><span>Vitamines &amp; compléments</span><b>64 %</b></div><div class="rayon-track"><div class="rayon-fill" style="width:64%"></div></div>
+                    <div class="rayon-row"><span>Hygiène</span><b>52 %</b></div><div class="rayon-track"><div class="rayon-fill" style="width:52%"></div></div>
+                    <div class="rayon-row"><span>Bébé &amp; maman</span><b>38 %</b></div><div class="rayon-track"><div class="rayon-fill" style="width:38%"></div></div>
+                  </div>
+                </div>
+
+                <div class="a-card glass">
+                  <div class="ct"><b>Expirations</b><span>Répartition des 10 produits</span></div>
+                  <div class="donut-wrap">
+                    <svg width="140" height="140" viewBox="0 0 140 140" role="img" aria-label="Expirations : 3 produits à moins de 30 jours, 4 entre 30 et 60 jours, 3 entre 60 et 90 jours">
+                      <circle cx="70" cy="70" r="52" fill="none" stroke="#DC2626" stroke-width="17" stroke-dasharray="96 230.7" transform="rotate(-90 70 70)"/>
+                      <circle cx="70" cy="70" r="52" fill="none" stroke="#EA580C" stroke-width="17" stroke-dasharray="128.7 198" stroke-dashoffset="-98" transform="rotate(-90 70 70)"/>
+                      <circle cx="70" cy="70" r="52" fill="none" stroke="#D97706" stroke-width="17" stroke-dasharray="96 230.7" stroke-dashoffset="-228.7" transform="rotate(-90 70 70)"/>
+                      <text x="70" y="72" text-anchor="middle" font-size="24" font-weight="800" fill="#111827" font-family="Inter,sans-serif">10</text>
+                      <text x="70" y="89" text-anchor="middle" font-size="10.5" fill="#6B7280" font-family="Inter,sans-serif">produits</text>
+                    </svg>
+                  </div>
+                  <div class="legend">
+                    <div class="legend-row"><span class="dot red"></span>Moins de 30 jours<b>3</b></div>
+                    <div class="legend-row"><span class="dot orange"></span>30 à 60 jours<b>4</b></div>
+                    <div class="legend-row"><span class="dot amber"></span>60 à 90 jours<b>3</b></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="cols" style="margin-top:0">
+              <div class="box glass">
+                <h4><svg><use href="#i-alert"/></svg>Alertes d'expiration</h4>
+                <p class="hint">Produits à écouler en priorité</p>
+                <div class="alert-row"><span class="dot red"></span><div><div class="pname">Crème solaire SPF 50</div><div class="pdate">Expire le 18 déc. 2026</div></div><span class="days red">19 jours</span></div>
+                <div class="alert-row"><span class="dot orange"></span><div><div class="pname">Vitamine D3 2000 UI</div><div class="pdate">Expire le 9 janv. 2027</div></div><span class="days orange">41 jours</span></div>
+                <div class="alert-row"><span class="dot orange"></span><div><div class="pname">Sirop toux enfant 125 ml</div><div class="pdate">Expire le 27 janv. 2027</div></div><span class="days orange">59 jours</span></div>
+                <div class="alert-row"><span class="dot amber"></span><div><div class="pname">Sérum vitamine C</div><div class="pdate">Expire le 14 févr. 2027</div></div><span class="days amber">77 jours</span></div>
+              </div>
+              <div class="box glass">
+                <h4><svg><use href="#i-box"/></svg>Stock — aperçu</h4>
+                <p class="hint">Mise à jour en temps réel depuis la caisse</p>
+                <table>
+                  <tr><th>Produit</th><th class="num">Stock</th><th class="num">Prix</th></tr>
+                  <tr><td>Paracétamol 500 mg × 16</td><td class="num stock-ok">142</td><td class="num">18 DH</td></tr>
+                  <tr><td>Vitamine C 1000 mg</td><td class="num stock-ok">68</td><td class="num">45 DH</td></tr>
+                  <tr><td>Crème hydratante 50 ml</td><td class="num stock-low">23</td><td class="num">89 DH</td></tr>
+                  <tr><td>Huile d'argan bio 100 ml</td><td class="num stock-ok">37</td><td class="num">120 DH</td></tr>
+                  <tr><td>Pansements × 20</td><td class="num stock-out">0 — rupture</td><td class="num">12 DH</td></tr>
+                </table>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="caption"><strong>Pour Clinique Manager :</strong> exactement la même direction — layout Efferd en clair, cartes glass sur halo pastel, accent vert — avec le contenu clinique (agenda, patients, consultations, ordonnances). C'est cette direction qui part en upgrade + backend réel.</p>
+  </section>
+
+  <!-- ================= STYLE B ================= -->
+  <section class="panel" id="panel-b" data-panel="b">
+    <div class="panel-head">
+      <div class="letter letter-b">B</div>
+      <div>
+        <h2>Clair premium</h2>
+        <p class="desc">Fond blanc ivoire, doré <strong>#B08D57</strong> — la couleur de votre marque Savi Bella — et titres en serif élégant. Un rendu haut de gamme, calme et rassurant, proche de l'univers parapharmacie-beauté.</p>
+        <div class="tags"><span>Fond clair ivoire</span><span>Doré Savi Bella</span><span>Titres serif</span><span>Rendu haut de gamme</span></div>
+      </div>
+      <div class="choose"><button type="button" data-choose="Style B — Clair premium">Je choisis ce style</button></div>
+    </div>
+
+    <div class="frame">
+      <div class="dash mock-b">
+        <aside class="side">
+          <div class="brand"><div class="brand-mark">P</div><div><b>ParaPharma</b><small>MANAGER</small></div></div>
+          <a class="nav-item active" href="#panel-b" onclick="return false"><svg><use href="#i-grid"/></svg>Dashboard</a>
+          <a class="nav-item" href="#panel-b" onclick="return false"><svg><use href="#i-cart"/></svg>Caisse</a>
+          <a class="nav-item" href="#panel-b" onclick="return false"><svg><use href="#i-box"/></svg>Stock<span class="pill">1</span></a>
+          <a class="nav-item" href="#panel-b" onclick="return false"><svg><use href="#i-truck"/></svg>Fournisseurs</a>
+          <a class="nav-item" href="#panel-b" onclick="return false"><svg><use href="#i-chart"/></svg>Rapports</a>
+          <div class="side-foot">Pharmacie Al Manar<br>Dakhla — Connecté</div>
+        </aside>
+        <div class="main">
+          <div class="topbar">
+            <div><h3>Tableau de bord</h3><div class="date">Dimanche 29 novembre 2026</div></div>
+            <div class="search"><svg><use href="#i-search"/></svg>Rechercher un produit…</div>
+            <div class="avatar">AM</div>
+          </div>
+          <div class="content">
+            <div class="stats">
+              <div class="stat"><div class="lbl"><svg><use href="#i-cart"/></svg>Ventes du jour</div><div class="val">1 341 DH</div><div class="sub">+12 % vs hier · 38 ventes</div></div>
+              <div class="stat"><div class="lbl"><svg><use href="#i-coins"/></svg>CA 7 jours</div><div class="val">11 588 DH</div><div class="sub">+8 % vs semaine préc.</div></div>
+              <div class="stat"><div class="lbl"><svg><use href="#i-cal"/></svg>Expirations &lt; 90 j</div><div class="val">10 produits</div><div class="sub warn">Dont 3 à moins de 30 jours</div></div>
+              <div class="stat"><div class="lbl"><svg><use href="#i-x"/></svg>Ruptures</div><div class="val">1 produit</div><div class="sub bad">À recommander aujourd'hui</div></div>
+            </div>
+            <div class="chartblock">
+              <div class="ct">Ventes — 7 derniers jours <span>Total : 11 588 DH</span></div>
+              <div class="bars-wrap"><div class="bars">
+                <div class="bar" style="height:52%"><i>Lun</i></div>
+                <div class="bar" style="height:64%"><i>Mar</i></div>
+                <div class="bar" style="height:47%"><i>Mer</i></div>
+                <div class="bar" style="height:71%"><i>Jeu</i></div>
+                <div class="bar" style="height:83%"><i>Ven</i></div>
+                <div class="bar" style="height:100%"><i>Sam</i></div>
+                <div class="bar hot" style="height:66%"><i>Dim</i></div>
+              </div></div>
+            </div>
+            <div class="cols">
+              <div class="box">
+                <h4><svg><use href="#i-alert"/></svg>Alertes d'expiration</h4>
+                <p class="hint">Produits à écouler en priorité</p>
+                <div class="alert-row"><span class="dot red"></span><div><div class="pname">Crème solaire SPF 50</div><div class="pdate">Expire le 18 déc. 2026</div></div><span class="days red">19 jours</span></div>
+                <div class="alert-row"><span class="dot orange"></span><div><div class="pname">Vitamine D3 2000 UI</div><div class="pdate">Expire le 9 janv. 2027</div></div><span class="days orange">41 jours</span></div>
+                <div class="alert-row"><span class="dot orange"></span><div><div class="pname">Sirop toux enfant 125 ml</div><div class="pdate">Expire le 27 janv. 2027</div></div><span class="days orange">59 jours</span></div>
+                <div class="alert-row"><span class="dot amber"></span><div><div class="pname">Sérum vitamine C</div><div class="pdate">Expire le 14 févr. 2027</div></div><span class="days amber">77 jours</span></div>
+              </div>
+              <div class="box">
+                <h4><svg><use href="#i-box"/></svg>Stock — aperçu</h4>
+                <p class="hint">Mise à jour en temps réel depuis la caisse</p>
+                <table>
+                  <tr><th>Produit</th><th class="num">Stock</th><th class="num">Prix</th></tr>
+                  <tr><td>Paracétamol 500 mg × 16</td><td class="num stock-ok">142</td><td class="num">18 DH</td></tr>
+                  <tr><td>Vitamine C 1000 mg</td><td class="num stock-ok">68</td><td class="num">45 DH</td></tr>
+                  <tr><td>Crème hydratante 50 ml</td><td class="num stock-low">23</td><td class="num">89 DH</td></tr>
+                  <tr><td>Huile d'argan bio 100 ml</td><td class="num stock-ok">37</td><td class="num">120 DH</td></tr>
+                  <tr><td>Pansements × 20</td><td class="num stock-out">0 — rupture</td><td class="num">12 DH</td></tr>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="caption"><strong>Pour Clinique Manager :</strong> même ivoire, même doré, mêmes titres serif — une seule identité premium et cohérente pour les deux produits, dans la continuité de Savi Bella.</p>
+  </section>
+
+  <!-- ================= STYLE C ================= -->
+  <section class="panel" id="panel-c" data-panel="c">
+    <div class="panel-head">
+      <div class="letter letter-c">C</div>
+      <div>
+        <h2>Couleur par système</h2>
+        <p class="desc">Fond clair et une couleur d'identité forte propre à chaque produit : ici le <strong>vert sarcelle</strong> de ParaPharma. On reconnaît le système d'un coup d'œil, avant même de lire le nom.</p>
+        <div class="tags"><span>Fond clair</span><span>Vert sarcelle — ParaPharma</span><span>Bleu — Clinique</span><span>Identité par produit</span></div>
+      </div>
+      <div class="choose"><button type="button" data-choose="Style C — Couleur par système">Je choisis ce style</button></div>
+    </div>
+
+    <div class="frame">
+      <div class="dash mock-c">
+        <aside class="side">
+          <div class="brand"><div class="brand-mark">P</div><div><b>ParaPharma</b><small>MANAGER</small></div></div>
+          <a class="nav-item active" href="#panel-c" onclick="return false"><svg><use href="#i-grid"/></svg>Dashboard</a>
+          <a class="nav-item" href="#panel-c" onclick="return false"><svg><use href="#i-cart"/></svg>Caisse</a>
+          <a class="nav-item" href="#panel-c" onclick="return false"><svg><use href="#i-box"/></svg>Stock<span class="pill">1</span></a>
+          <a class="nav-item" href="#panel-c" onclick="return false"><svg><use href="#i-truck"/></svg>Fournisseurs</a>
+          <a class="nav-item" href="#panel-c" onclick="return false"><svg><use href="#i-chart"/></svg>Rapports</a>
+          <div class="side-foot">Pharmacie Al Manar<br>Dakhla — Connecté</div>
+        </aside>
+        <div class="main">
+          <div class="topbar">
+            <div><h3>Dashboard</h3><div class="date">Dimanche 29 novembre 2026</div></div>
+            <div class="search"><svg><use href="#i-search"/></svg>Rechercher un produit…</div>
+            <div class="avatar">AM</div>
+          </div>
+          <div class="content">
+            <div class="stats">
+              <div class="stat"><div class="lbl"><span class="chip chip-teal"><svg><use href="#i-cart"/></svg></span>Ventes du jour</div><div class="val">1 341 DH</div><div class="sub">▲ 12 % vs hier · 38 ventes</div></div>
+              <div class="stat"><div class="lbl"><span class="chip chip-blue"><svg><use href="#i-coins"/></svg></span>CA 7 jours</div><div class="val">11 588 DH</div><div class="sub">▲ 8 % vs semaine préc.</div></div>
+              <div class="stat"><div class="lbl"><span class="chip chip-amber"><svg><use href="#i-cal"/></svg></span>Expirations &lt; 90 j</div><div class="val">10 produits</div><div class="sub warn">Dont 3 à moins de 30 jours</div></div>
+              <div class="stat"><div class="lbl"><span class="chip chip-red"><svg><use href="#i-x"/></svg></span>Ruptures</div><div class="val">1 produit</div><div class="sub bad">À recommander aujourd'hui</div></div>
+            </div>
+            <div class="chartblock">
+              <div class="ct">Ventes — 7 derniers jours <span>Total : 11 588 DH</span></div>
+              <div class="bars-wrap"><div class="bars">
+                <div class="bar" style="height:52%"><i>Lun</i></div>
+                <div class="bar" style="height:64%"><i>Mar</i></div>
+                <div class="bar" style="height:47%"><i>Mer</i></div>
+                <div class="bar" style="height:71%"><i>Jeu</i></div>
+                <div class="bar" style="height:83%"><i>Ven</i></div>
+                <div class="bar" style="height:100%"><i>Sam</i></div>
+                <div class="bar hot" style="height:66%"><i>Dim</i></div>
+              </div></div>
+            </div>
+            <div class="cols">
+              <div class="box">
+                <h4><svg><use href="#i-alert"/></svg>Alertes d'expiration</h4>
+                <p class="hint">Produits à écouler en priorité</p>
+                <div class="alert-row"><span class="dot red"></span><div><div class="pname">Crème solaire SPF 50</div><div class="pdate">Expire le 18 déc. 2026</div></div><span class="days red">19 jours</span></div>
+                <div class="alert-row"><span class="dot orange"></span><div><div class="pname">Vitamine D3 2000 UI</div><div class="pdate">Expire le 9 janv. 2027</div></div><span class="days orange">41 jours</span></div>
+                <div class="alert-row"><span class="dot orange"></span><div><div class="pname">Sirop toux enfant 125 ml</div><div class="pdate">Expire le 27 janv. 2027</div></div><span class="days orange">59 jours</span></div>
+                <div class="alert-row"><span class="dot amber"></span><div><div class="pname">Sérum vitamine C</div><div class="pdate">Expire le 14 févr. 2027</div></div><span class="days amber">77 jours</span></div>
+              </div>
+              <div class="box">
+                <h4><svg><use href="#i-box"/></svg>Stock — aperçu</h4>
+                <p class="hint">Mise à jour en temps réel depuis la caisse</p>
+                <table>
+                  <tr><th>Produit</th><th class="num">Stock</th><th class="num">Prix</th></tr>
+                  <tr><td>Paracétamol 500 mg × 16</td><td class="num stock-ok">142</td><td class="num">18 DH</td></tr>
+                  <tr><td>Vitamine C 1000 mg</td><td class="num stock-ok">68</td><td class="num">45 DH</td></tr>
+                  <tr><td>Crème hydratante 50 ml</td><td class="num stock-low">23</td><td class="num">89 DH</td></tr>
+                  <tr><td>Huile d'argan bio 100 ml</td><td class="num stock-ok">37</td><td class="num">120 DH</td></tr>
+                  <tr><td>Pansements × 20</td><td class="num stock-out">0 — rupture</td><td class="num">12 DH</td></tr>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="caption"><strong>Et pour Clinique Manager&nbsp;?</strong> Dans cette direction, chaque système a sa propre couleur : <strong>ParaPharma = vert sarcelle</strong> (ci-dessus), <strong>Clinique = bleu</strong> (barre latérale, boutons et accents en bleu, même structure). Le client reconnaît immédiatement dans quel produit il se trouve — et chaque Reel Instagram porte la couleur de son système.</p>
+  </section>
+
+  <!-- ================= Résumé ================= -->
+  <section class="summary" id="summary">
+    <h2>En résumé</h2>
+    <p>Le contenu et les fonctions ne changent pas — seul le style change. La direction A est retenue : elle sera appliquée aux deux systèmes, ParaPharma et Clinique, lors de l'upgrade design + backend réel.</p>
+    <div class="sum-grid">
+      <div class="sum-card"><b>A — Efferd Clair · retenu ✓</b><span>Layout Efferd en clair avec glassmorphism : halo pastel, cartes en verre dépoli, accent vert. Moderne, lumineux, premium façon SaaS.</span></div>
+      <div class="sum-card"><b>B — Clair premium</b><span>Le plus élégant. Inspire confiance aux pharmacies et parapharmacies haut de gamme ; cohérent avec Savi Bella.</span></div>
+      <div class="sum-card"><b>C — Couleur par système</b><span>Le plus clair pour vendre : chaque produit a sa couleur, donc sa propre identité dans les Reels et chez le client.</span></div>
+    </div>
+  </section>
+
+</div>
+
+<div class="choicebar" id="choicebar" role="status">
+  <div><b id="choice-name">Style choisi</b><br><span>Confirmez simplement ce choix dans le chat — il sera appliqué à ParaPharma + Clinique.</span></div>
+  <button type="button" id="choice-undo">Changer</button>
+</div>
+
+<script>
+(function(){
+  var panels = { a: document.getElementById('panel-a'), b: document.getElementById('panel-b'), c: document.getElementById('panel-c') };
+  var summary = document.getElementById('summary');
+  var btns = document.querySelectorAll('.switcher button');
+  function setView(v){
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-view')===v ? 'true':'false'); });
+    Object.keys(panels).forEach(function(k){ panels[k].style.display = (v==='all' || v===k) ? '' : 'none'; });
+    summary.style.display = (v==='all') ? '' : 'none';
+    if(v!=='all'){ panels[v].scrollIntoView({behavior:'smooth', block:'start'}); }
+    else { window.scrollTo({top:0, behavior:'smooth'}); }
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ setView(b.getAttribute('data-view')); }); });
+
+  var bar = document.getElementById('choicebar');
+  var nameEl = document.getElementById('choice-name');
+  var defaultLabels = {};
+  document.querySelectorAll('[data-choose]').forEach(function(b){ defaultLabels[b.getAttribute('data-choose')] = b.textContent; });
+  document.querySelectorAll('[data-choose]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('selected'); });
+      document.querySelectorAll('[data-choose]').forEach(function(b){ b.textContent = defaultLabels[b.getAttribute('data-choose')]; });
+      var panel = btn.closest('.panel');
+      panel.classList.add('selected');
+      btn.textContent = '✓ Style choisi';
+      nameEl.textContent = 'Votre choix : ' + btn.getAttribute('data-choose');
+      bar.classList.add('show');
+    });
+  });
+  document.getElementById('choice-undo').addEventListener('click', function(){
+    document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('selected'); });
+    document.querySelectorAll('[data-choose]').forEach(function(b){ b.textContent = defaultLabels[b.getAttribute('data-choose')]; });
+    bar.classList.remove('show');
+  });
+})();
+</script>
+</body>
+</html>
