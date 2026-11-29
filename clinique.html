@@ -1,0 +1,1431 @@
+<!doctype html>
+<html lang="fr" data-theme="a">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Clinique Manager — Gestion de cabinet médical</title>
+    <script>try{var __t=localStorage.getItem("cliniqueManagerThemeV1");if(__t==="a"||__t==="b"||__t==="c"){document.documentElement.setAttribute("data-theme",__t);}}catch(e){}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Libre+Franklin:wght@600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+    </style>
+    <style>
+      /* ---------- Thèmes (A = Efferd Clair par défaut, B = Clair premium, C = Couleur par système / bleu Clinique) ---------- */
+      :root, [data-theme="a"]{
+        /* A — Efferd Clair : fond clair avec halos pastel, cartes en verre dépoli, accent vert #16A34A */
+        --bg:
+          radial-gradient(640px 320px at 12% -4%, #DBEAFE 0%, rgba(219,234,254,0) 62%),
+          radial-gradient(560px 320px at 88% 6%, #EDE9FE 0%, rgba(237,233,254,0) 62%),
+          radial-gradient(700px 420px at 50% 108%, #FFEDD5 0%, rgba(255,237,213,0) 62%),
+          #F7F7F8;
+        --surface:rgba(255,255,255,.62);
+        --surface-2:rgba(17,24,39,.05);
+        --ink:#111827;
+        --muted:#6B7280;
+        --line:rgba(17,24,39,.10);
+        --accent:#16A34A;
+        --accent-strong:#15803D;
+        --accent-soft:#DCFCE7;
+        --sidebar:rgba(255,255,255,.62);
+        --side-ink:#111827;
+        --side-muted:#6B7280;
+        --side-line:rgba(17,24,39,.10);
+        --side-hover:rgba(17,24,39,.06);
+        --side-active-bg:#111827;
+        --side-active-ink:#ffffff;
+        --side-badge-bg:#FEE2E2;
+        --side-badge-ink:#B91C1C;
+        --toast-bg:#111827;
+        --toast-ink:#ffffff;
+        --font-head:"Libre Franklin","Public Sans",sans-serif;
+        --amber-bg:#FEF3C7; --amber-ink:#B45309;
+        --red-bg:#FEE2E2; --red-ink:#B91C1C;
+        --blue-bg:#DBEAFE; --blue-ink:#1D4ED8;
+        --green-bg:#DCFCE7; --green-ink:#15803D;
+        --gray-bg:rgba(17,24,39,.06); --gray-ink:#4B5563;
+        --shadow:0 8px 24px rgba(15,23,42,.06);
+        --radius:18px;
+      }
+      [data-theme="b"]{
+        /* B — Clair premium : fond ivoire, doré #B08D57, titres serif (Fraunces) */
+        --bg:#FBF8F1;
+        --surface:#FFFFFF;
+        --surface-2:#F5EEDF;
+        --ink:#2B2620;
+        --muted:#9A8B6F;
+        --line:#E9E1D2;
+        --accent:#B08D57;
+        --accent-strong:#7A5E2E;
+        --accent-soft:#F5EEDF;
+        --sidebar:#FFFFFF;
+        --side-ink:#6E6252;
+        --side-muted:#9A8B6F;
+        --side-line:#E9E1D2;
+        --side-hover:#FBF8F1;
+        --side-active-bg:#F5EEDF;
+        --side-active-ink:#7A5E2E;
+        --side-badge-bg:#B08D57;
+        --side-badge-ink:#ffffff;
+        --toast-bg:#2B2620;
+        --toast-ink:#F5EEDF;
+        --font-head:"Fraunces",Georgia,serif;
+        --amber-bg:#FEF3C7; --amber-ink:#92400E;
+        --red-bg:#FBE9E2; --red-ink:#A3271E;
+        --blue-bg:#EDE9DF; --blue-ink:#6B5A34;
+        --green-bg:#E7EFE0; --green-ink:#3F6212;
+        --gray-bg:#F0EBDD; --gray-ink:#6E6252;
+        --shadow:0 1px 3px rgba(120,95,50,.05);
+        --radius:8px;
+      }
+      [data-theme="c"]{
+        /* C — Couleur par système : fond clair, identité BLEUE pour Clinique */
+        --bg:#EFF4FB;
+        --surface:#FFFFFF;
+        --surface-2:#E8EFFE;
+        --ink:#10233F;
+        --muted:#5B7290;
+        --line:#D3E0F2;
+        --accent:#2563EB;
+        --accent-strong:#1D4ED8;
+        --accent-soft:#DBEAFE;
+        --sidebar:#E4EDFB;
+        --side-ink:#10233F;
+        --side-muted:#5B7290;
+        --side-line:#CBDDFB;
+        --side-hover:rgba(37,99,235,.08);
+        --side-active-bg:#2563EB;
+        --side-active-ink:#ffffff;
+        --side-badge-bg:#F59E0B;
+        --side-badge-ink:#231A00;
+        --toast-bg:#10233F;
+        --toast-ink:#ffffff;
+        --font-head:"Libre Franklin","Public Sans",sans-serif;
+        --amber-bg:#FEF3C7; --amber-ink:#B45309;
+        --red-bg:#FEE2E2; --red-ink:#B91C1C;
+        --blue-bg:#DBEAFE; --blue-ink:#1D4ED8;
+        --green-bg:#DCFCE7; --green-ink:#15803D;
+        --gray-bg:#E8EFFE; --gray-ink:#5B7290;
+        --shadow:0 2px 8px rgba(15,42,90,.06);
+        --radius:18px;
+      }
+      *{ box-sizing:border-box; }
+      html,body{ margin:0; padding:0; }
+      body{
+        font-family:"Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background:var(--bg); color:var(--ink);
+        font-size:15px; line-height:1.45;
+        -webkit-font-smoothing:antialiased;
+      }
+      h1,h2,h3{ font-family:var(--font-head); margin:0; letter-spacing:-.01em; }
+      button{ font:inherit; cursor:pointer; }
+      input,select,textarea{ font:inherit; color:var(--ink); }
+      a{ color:var(--accent-strong); }
+
+      /* ---------- Layout ---------- */
+      .app{ display:flex; min-height:100vh; }
+      .sidebar{
+        width:248px; flex:0 0 248px; background:var(--sidebar); color:var(--side-ink);
+        display:flex; flex-direction:column; padding:22px 16px; gap:6px;
+        position:sticky; top:0; height:100vh;
+        border-right:1px solid var(--side-line);
+      }
+      .brand{ padding:2px 8px 18px; border-bottom:1px solid var(--side-line); margin-bottom:14px; }
+      .brand .mark{
+        width:42px; height:42px; border-radius:10px; background:var(--accent);
+        display:flex; align-items:center; justify-content:center; margin-bottom:10px;
+      }
+      .brand .mark svg{ width:24px; height:24px; }
+      .brand h1{ font-size:17px; color:var(--side-ink); line-height:1.25; }
+      .brand p{ margin:4px 0 0; font-size:12.5px; color:var(--side-muted); }
+      .nav{ display:flex; flex-direction:column; gap:4px; }
+      .nav button{
+        display:flex; align-items:center; gap:11px; width:100%;
+        background:transparent; border:0; color:var(--side-ink); text-align:left;
+        padding:10px 12px; border-radius:8px; font-weight:600; font-size:14.5px;
+        min-height:44px;
+      }
+      .nav button svg{ width:19px; height:19px; flex:0 0 19px; opacity:.85; }
+      .nav button:hover{ background:var(--side-hover); color:var(--side-ink); }
+      .nav button.active{ background:var(--side-active-bg); color:var(--side-active-ink); }
+      .nav button .badge{
+        margin-left:auto; background:var(--side-badge-bg); color:var(--side-badge-ink); font-size:11.5px; font-weight:800;
+        border-radius:999px; padding:1px 8px;
+      }
+      .side-foot{ margin-top:auto; padding:12px 8px 2px; border-top:1px solid var(--side-line); font-size:12.5px; color:var(--side-muted); }
+      .side-foot strong{ color:var(--side-ink); display:block; font-size:13.5px; }
+
+      .main{ flex:1; min-width:0; padding:26px 30px 60px; }
+      .view{ display:none; max-width:1180px; margin:0 auto; }
+      .view.active{ display:block; }
+      .page-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:20px; }
+      .page-head h2{ font-size:26px; }
+      .page-head .sub{ color:var(--muted); margin-top:3px; font-size:14px; text-transform:capitalize; }
+      .head-actions{ display:flex; gap:10px; flex-wrap:wrap; }
+
+      /* ---------- Buttons & forms ---------- */
+      .btn{
+        display:inline-flex; align-items:center; gap:8px; justify-content:center;
+        background:var(--accent-strong); color:#fff; border:1px solid var(--accent-strong);
+        padding:9px 16px; border-radius:8px; font-weight:700; font-size:14px; min-height:40px;
+      }
+      .btn:hover{ filter:brightness(1.1); }
+      .btn.ghost{ background:var(--surface); color:var(--ink); border-color:var(--line); }
+      .btn.ghost:hover{ background:var(--surface-2); }
+      .btn.danger{ background:transparent; color:var(--red-ink); border-color:var(--line); }
+      .btn.danger:hover{ background:var(--red-bg); }
+      .btn.small{ padding:5px 11px; min-height:34px; font-size:13px; border-radius:7px; }
+      .btn svg{ width:16px; height:16px; }
+      .icon-btn{
+        display:inline-flex; align-items:center; justify-content:center;
+        width:36px; height:36px; border-radius:8px; border:1px solid var(--line);
+        background:var(--surface); color:var(--muted);
+      }
+      .icon-btn:hover{ color:var(--ink); background:var(--surface-2); }
+      .icon-btn svg{ width:17px; height:17px; }
+      .field{ display:flex; flex-direction:column; gap:5px; margin-bottom:14px; }
+      .field label{ font-size:13px; font-weight:700; color:var(--muted); }
+      .field input,.field select,.field textarea{
+        background:var(--surface); border:1px solid var(--line); border-radius:8px;
+        padding:9px 11px; min-height:40px; width:100%;
+      }
+      .field textarea{ min-height:74px; resize:vertical; }
+      .field input:focus,.field select:focus,.field textarea:focus{ outline:2px solid var(--accent); outline-offset:0; border-color:var(--accent); }
+      .form-grid{ display:grid; grid-template-columns:1fr 1fr; gap:0 14px; }
+      .form-grid .full{ grid-column:1 / -1; }
+
+      /* ---------- Cards / stats ---------- */
+      .stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:22px; }
+      .stat{
+        background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+        padding:18px; display:flex; gap:14px; align-items:flex-start;
+      }
+      .stat .ic{ width:44px; height:44px; border-radius:9px; background:var(--accent-soft); color:var(--accent-strong); display:flex; align-items:center; justify-content:center; flex:0 0 44px; }
+      .stat .ic svg{ width:22px; height:22px; }
+      .stat .num{ font-family:var(--font-head); font-size:27px; font-weight:800; line-height:1.1; }
+      .stat .lbl{ color:var(--muted); font-size:13px; font-weight:600; }
+      .card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px; margin-bottom:18px; }
+      .card h3{ font-size:17px; margin-bottom:4px; }
+      .card .card-sub{ color:var(--muted); font-size:13.5px; margin-bottom:14px; }
+      .two-col{ display:grid; grid-template-columns:1.6fr 1fr; gap:18px; align-items:start; }
+
+      /* ---------- Lists / tables ---------- */
+      .appt-row{
+        display:flex; align-items:center; gap:14px; padding:12px 4px;
+        border-bottom:1px solid var(--line);
+      }
+      .appt-row:last-child{ border-bottom:0; }
+      .appt-time{ font-family:var(--font-head); font-weight:800; font-size:16px; width:58px; flex:0 0 58px; color:var(--accent-strong); }
+      .appt-main{ flex:1; min-width:0; }
+      .appt-main .who{ font-weight:700; }
+      .appt-main .why{ color:var(--muted); font-size:13.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .appt-actions{ display:flex; gap:6px; align-items:center; flex-wrap:wrap; justify-content:flex-end; }
+      .pill{ display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:700; border-radius:999px; padding:3px 10px; white-space:nowrap; }
+      .pill.confirme{ background:var(--green-bg); color:var(--green-ink); }
+      .pill.attente{ background:var(--amber-bg); color:var(--amber-ink); }
+      .pill.annule{ background:var(--red-bg); color:var(--red-ink); }
+      .pill.termine{ background:var(--blue-bg); color:var(--blue-ink); }
+      .pill.paye{ background:var(--green-bg); color:var(--green-ink); }
+      .pill.impaye{ background:var(--red-bg); color:var(--red-ink); }
+      select.status-select{
+        border:1px solid var(--line); background:var(--surface); border-radius:7px;
+        padding:4px 6px; font-size:13px; font-weight:600; min-height:34px;
+      }
+      table{ width:100%; border-collapse:collapse; }
+      th{ text-align:left; font-size:12.5px; color:var(--muted); font-weight:700; padding:8px 10px; border-bottom:2px solid var(--line); }
+      td{ padding:11px 10px; border-bottom:1px solid var(--line); vertical-align:middle; }
+      tr:last-child td{ border-bottom:0; }
+      .empty{ text-align:center; color:var(--muted); padding:28px 10px; font-size:14px; }
+      .search-bar{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px; }
+      .search-bar input[type="search"]{ flex:1; min-width:200px; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:9px 12px; min-height:40px; }
+      .avatar{
+        width:38px; height:38px; border-radius:50%; background:var(--accent-soft); color:var(--accent-strong);
+        display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:13.5px; flex:0 0 38px;
+      }
+      .patient-cell{ display:flex; align-items:center; gap:11px; }
+      .patient-cell .nm{ font-weight:700; }
+      .patient-cell .meta{ color:var(--muted); font-size:12.5px; }
+      tr.clickable{ cursor:pointer; }
+      tr.clickable:hover td{ background:var(--surface-2); }
+
+      /* ---------- Agenda ---------- */
+      .seg{ display:inline-flex; background:var(--surface-2); border:1px solid var(--line); border-radius:9px; padding:3px; gap:3px; }
+      .seg button{ border:0; background:transparent; padding:7px 16px; border-radius:7px; font-weight:700; font-size:13.5px; color:var(--muted); min-height:36px; }
+      .seg button.active{ background:var(--surface); color:var(--ink); box-shadow:0 1px 4px rgba(0,0,0,.12); }
+      .agenda-tools{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:16px; }
+      .agenda-tools .day-label{ font-family:var(--font-head); font-weight:700; font-size:16px; text-transform:capitalize; min-width:170px; }
+      .week-grid{ display:grid; grid-template-columns:repeat(7,1fr); gap:10px; }
+      .week-day{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:12px; min-height:150px; }
+      .week-day.today{ border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset; }
+      .week-day h4{ margin:0 0 2px; font-size:13px; text-transform:capitalize; }
+      .week-day .dnum{ font-family:var(--font-head); font-size:20px; font-weight:800; margin-bottom:8px; }
+      .week-appt{ border-radius:7px; padding:7px 9px; margin-bottom:7px; font-size:12.5px; background:var(--surface-2); border:1px solid var(--line); cursor:pointer; }
+      .week-appt .t{ font-weight:800; }
+      .week-appt.confirme{ border-left:4px solid var(--green-ink); }
+      .week-appt.attente{ border-left:4px solid var(--amber-ink); }
+      .week-appt.annule{ border-left:4px solid var(--red-ink); opacity:.65; }
+      .week-appt.termine{ border-left:4px solid var(--blue-ink); opacity:.8; }
+      .wait-num{
+        width:30px; height:30px; border-radius:50%; background:var(--accent-strong); color:#fff;
+        display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:13.5px; flex:0 0 30px;
+      }
+
+      /* ---------- Patient detail ---------- */
+      .detail-head{ display:flex; gap:16px; align-items:center; flex-wrap:wrap; margin-bottom:6px; }
+      .detail-head .avatar{ width:56px; height:56px; font-size:19px; flex-basis:56px; }
+      .kv{ display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin:14px 0; }
+      .kv div{ background:var(--surface-2); border-radius:8px; padding:11px 13px; }
+      .kv .k{ font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+      .kv .v{ font-weight:700; margin-top:2px; }
+      .hist-item{ padding:12px 4px; border-bottom:1px solid var(--line); }
+      .hist-item:last-child{ border-bottom:0; }
+      .hist-item .hd{ display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+      .hist-item .dt{ font-weight:800; }
+      .hist-item .diag{ color:var(--muted); font-size:13.5px; margin-top:2px; }
+
+      /* ---------- Modal ---------- */
+      .overlay{
+        position:fixed; inset:0; background:rgba(8,25,22,.55); z-index:60;
+        display:none; align-items:flex-start; justify-content:center; padding:22px 14px; overflow-y:auto;
+      }
+      .overlay.open{ display:flex; }
+      .modal{
+        background:var(--surface); color:var(--ink); border-radius:14px; width:100%; max-width:560px;
+        padding:24px; box-shadow:var(--shadow); margin:auto 0;
+      }
+      .modal.wide{ max-width:680px; }
+      .modal h3{ font-size:19px; margin-bottom:4px; }
+      .modal .m-sub{ color:var(--muted); font-size:13.5px; margin-bottom:16px; }
+      .modal-actions{ display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap; margin-top:8px; }
+      .ordo-line{ display:grid; grid-template-columns:1fr 1fr auto; gap:8px; margin-bottom:8px; align-items:end; }
+      .ordo-line input{ background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:8px 10px; min-height:38px; width:100%; }
+
+      /* ---------- Ordonnance ---------- */
+      .ordo-doc{
+        background:#fff; color:#1c2422; border:1px solid var(--line); border-radius:6px;
+        padding:30px 32px; font-size:14.5px;
+      }
+      .ordo-doc .o-head{ display:flex; justify-content:space-between; gap:14px; border-bottom:2.5px solid var(--accent); padding-bottom:12px; margin-bottom:16px; }
+      .ordo-doc .o-clinic{ font-family:var(--font-head); font-weight:800; font-size:19px; color:var(--ink); }
+      .ordo-doc .o-doc{ text-align:right; font-size:13px; color:#44554f; }
+      .ordo-doc h4{ text-align:center; font-family:var(--font-head); letter-spacing:.22em; font-size:15px; margin:6px 0 16px; color:var(--ink); }
+      .ordo-doc .o-meta{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:14px; font-size:13.5px; }
+      .ordo-doc ol{ margin:0 0 18px; padding-left:20px; }
+      .ordo-doc ol li{ margin-bottom:9px; }
+      .ordo-doc ol li .pos{ color:#44554f; display:block; font-size:13px; }
+      .ordo-doc .o-foot{ border-top:1px solid #cfd8d4; padding-top:10px; display:flex; justify-content:space-between; font-size:12.5px; color:#5c6f69; margin-top:22px; }
+      .ordo-doc .o-sign{ text-align:right; margin-top:26px; font-size:13.5px; }
+
+      /* ---------- Caisse ---------- */
+      .caisse-stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:18px; }
+      .toast{
+        position:fixed; bottom:22px; left:50%; transform:translateX(-50%) translateY(20px);
+        background:var(--toast-bg); color:var(--toast-ink); padding:12px 20px; border-radius:10px; font-weight:600;
+        opacity:0; pointer-events:none; transition:.25s; z-index:90; box-shadow:var(--shadow); max-width:92vw; text-align:center;
+      }
+      .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+      /* ---------- Rendu par thème ---------- */
+      .card,.stat{ box-shadow:var(--shadow); }
+      /* A — Efferd Clair : cartes en verre dépoli sur halo pastel */
+      [data-theme="a"] .card,[data-theme="a"] .stat,[data-theme="a"] .modal,[data-theme="a"] .week-day,[data-theme="a"] .sidebar{
+        -webkit-backdrop-filter:blur(14px) saturate(1.4);
+        backdrop-filter:blur(14px) saturate(1.4);
+      }
+      [data-theme="a"] .card,[data-theme="a"] .stat,[data-theme="a"] .week-day{ border-color:rgba(255,255,255,.85); }
+      [data-theme="a"] .sidebar{ border-right-color:rgba(255,255,255,.8); }
+      [data-theme="a"] .stat .lbl{ color:var(--muted); }
+      /* B — Clair premium : titres serif, labels en capitales, liseré doré sur l'onglet actif */
+      [data-theme="b"] .nav button.active{ box-shadow:inset 3px 0 0 var(--accent); }
+      [data-theme="b"] .nav button{ border-radius:6px; }
+      [data-theme="b"] .btn{ border-radius:6px; }
+      [data-theme="b"] .stat .lbl{ text-transform:uppercase; letter-spacing:.07em; font-size:11px; }
+      [data-theme="b"] .stat .num{ font-weight:600; }
+      [data-theme="b"] .page-head h2,[data-theme="b"] .card h3{ font-weight:600; }
+      /* C — Couleur par système (bleu Clinique) : onglets en pastille, icônes de stats colorées */
+      [data-theme="c"] .nav button{ border-radius:999px; }
+      [data-theme="c"] .stats .stat:nth-child(1) .ic{ background:#DBEAFE; color:#1D4ED8; }
+      [data-theme="c"] .stats .stat:nth-child(2) .ic{ background:#E0E7FF; color:#4338CA; }
+      [data-theme="c"] .stats .stat:nth-child(3) .ic{ background:#FEF3C7; color:#B45309; }
+      [data-theme="c"] .stats .stat:nth-child(4) .ic{ background:#FEE2E2; color:#B91C1C; }
+      [data-theme="c"] .caisse-stats .stat:nth-child(1) .ic{ background:#DCFCE7; color:#15803D; }
+      [data-theme="c"] .caisse-stats .stat:nth-child(2) .ic{ background:#FEF3C7; color:#B45309; }
+      [data-theme="c"] .caisse-stats .stat:nth-child(3) .ic{ background:#DBEAFE; color:#1D4ED8; }
+
+      /* ---------- Sélecteur de thème (Paramètres) ---------- */
+      .theme-picker{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+      .theme-opt{
+        display:flex; flex-direction:column; align-items:flex-start; gap:6px; text-align:left;
+        background:var(--surface); border:1.5px solid var(--line); border-radius:12px;
+        padding:13px 14px; color:var(--ink); min-height:44px; position:relative;
+      }
+      .theme-opt:hover{ border-color:var(--accent); }
+      .theme-opt[aria-pressed="true"]{ border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); background:var(--accent-soft); }
+      .theme-dot{ width:26px; height:26px; border-radius:50%; border:1px solid rgba(0,0,0,.12); }
+      .theme-dot-a{ background:linear-gradient(135deg,#22C55E,#0EA5E9); }
+      .theme-dot-b{ background:#B08D57; }
+      .theme-dot-c{ background:#2563EB; }
+      .theme-name{ font-weight:800; font-size:13.5px; line-height:1.3; }
+      .theme-desc{ font-size:12px; color:var(--muted); line-height:1.45; }
+      .theme-check{
+        display:none; position:absolute; top:10px; right:10px; font-size:12px; font-weight:800;
+        background:var(--accent-strong); color:#fff; border-radius:999px; padding:2px 8px;
+      }
+      .theme-opt[aria-pressed="true"] .theme-check{ display:inline-block; }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width:1020px){
+        .stats{ grid-template-columns:repeat(2,1fr); }
+        .two-col{ grid-template-columns:1fr; }
+        .week-grid{ grid-template-columns:repeat(2,1fr); }
+        .caisse-stats{ grid-template-columns:1fr; }
+      }
+      @media (max-width:760px){
+        .app{ flex-direction:column; }
+        .sidebar{ width:100%; flex:none; height:auto; position:static; padding:14px 14px 10px; border-right:0; border-bottom:1px solid var(--side-line); }
+        .brand{ display:flex; align-items:center; gap:12px; padding-bottom:12px; margin-bottom:10px; }
+        .brand .mark{ margin-bottom:0; width:38px; height:38px; flex:0 0 38px; }
+        .brand p{ display:none; }
+        /* Navigation mobile : grille 3 colonnes × 2 lignes — tous les onglets visibles, aucun défilement horizontal */
+        .nav{ display:grid; grid-template-columns:repeat(3,1fr); gap:6px; padding-bottom:4px; }
+        .nav button{
+          width:100%; min-width:0; justify-content:center; text-align:center;
+          padding:9px 6px; font-size:13px; line-height:1.25; gap:7px;
+          white-space:normal;
+        }
+        .nav button svg{ width:17px; height:17px; flex:0 0 17px; }
+        .nav button .badge{ margin-left:2px; }
+        .side-foot{ display:none; }
+        .main{ padding:18px 14px 50px; }
+        .week-grid{ grid-template-columns:1fr; }
+        .week-day{ min-height:0; }
+        .form-grid{ grid-template-columns:1fr; }
+        .stats{ grid-template-columns:1fr 1fr; gap:10px; }
+        .stat{ padding:14px; }
+        .stat .num{ font-size:22px; }
+        .ordo-line{ grid-template-columns:1fr; }
+        table.resp thead{ display:none; }
+        table.resp tr{ display:block; border-bottom:2px solid var(--line); padding:6px 0; }
+        table.resp td{ display:flex; justify-content:space-between; align-items:center; gap:12px; border-bottom:0; padding:7px 4px; }
+        table.resp td::before{ content:attr(data-l); font-size:12px; font-weight:700; color:var(--muted); }
+        .appt-row{ flex-wrap:wrap; }
+        .appt-main{ flex:1 1 55%; }
+        .appt-main .why{ white-space:normal; overflow:visible; text-overflow:clip; }
+        .appt-actions{ flex:1 1 100%; justify-content:flex-start; padding-left:72px; }
+        .ordo-doc{ padding:20px 16px; }
+        .theme-picker{ grid-template-columns:1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg>
+          </div>
+          <div>
+            <h1 id="brand-name">Clinique Manager</h1>
+            <p>Gestion de cabinet médical</p>
+          </div>
+        </div>
+        <nav class="nav" id="main-nav">
+          <button data-view="dashboard" class="active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+            Tableau de bord
+          </button>
+          <button data-view="agenda">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            Agenda
+            <span class="badge" id="nav-badge-rdv" hidden>0</span>
+          </button>
+          <button data-view="patients">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Patients
+          </button>
+          <button data-view="consultations">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
+            Consultations
+          </button>
+          <button data-view="caisse">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg>
+            Caisse
+          </button>
+          <button data-view="parametres">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            Paramètres
+          </button>
+        </nav>
+        <div class="side-foot">
+          <strong id="side-doctor">Dr —</strong>
+          <span id="side-clinic">Cabinet médical · Dakhla</span>
+        </div>
+      </aside>
+
+      <main class="main">
+        <!-- ============ DASHBOARD ============ -->
+        <section class="view active" id="view-dashboard">
+          <div class="page-head">
+            <div>
+              <h2>Tableau de bord</h2>
+              <div class="sub" id="dash-date"></div>
+            </div>
+            <div class="head-actions">
+              <button class="btn ghost" id="dash-btn-patient">+ Nouveau patient</button>
+              <button class="btn" id="dash-btn-rdv">+ Nouveau rendez-vous</button>
+            </div>
+          </div>
+          <div class="stats">
+            <div class="stat">
+              <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+              <div><div class="num" id="stat-rdv">0</div><div class="lbl">Rendez-vous du jour</div></div>
+            </div>
+            <div class="stat">
+              <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+              <div><div class="num" id="stat-patients">0</div><div class="lbl">Patients enregistrés</div></div>
+            </div>
+            <div class="stat">
+              <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div>
+              <div><div class="num" id="stat-consult">0</div><div class="lbl">Consultations du jour</div></div>
+            </div>
+            <div class="stat">
+              <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/></svg></div>
+              <div><div class="num" id="stat-recettes">0 DH</div><div class="lbl">Recettes du jour (encaissées)</div></div>
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="card">
+              <h3>Rendez-vous d'aujourd'hui</h3>
+              <div class="card-sub">Programme de la journée, dans l'ordre des consultations.</div>
+              <div id="dash-rdv-list"></div>
+            </div>
+            <div class="card">
+              <h3>Salle d'attente</h3>
+              <div class="card-sub">Patients attendus aujourd'hui, pas encore pris en charge.</div>
+              <div id="dash-wait-list"></div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Dernières consultations</h3>
+            <div class="card-sub">Les consultations les plus récentes du cabinet.</div>
+            <div id="dash-consult-list"></div>
+          </div>
+        </section>
+
+        <!-- ============ AGENDA ============ -->
+        <section class="view" id="view-agenda">
+          <div class="page-head">
+            <div>
+              <h2>Agenda</h2>
+              <div class="sub">Rendez-vous et salle d'attente</div>
+            </div>
+            <div class="head-actions">
+              <button class="btn" id="agenda-btn-rdv">+ Nouveau rendez-vous</button>
+            </div>
+          </div>
+          <div class="agenda-tools">
+            <div class="seg" role="group" aria-label="Vue agenda">
+              <button id="seg-day" class="active">Jour</button>
+              <button id="seg-week">Semaine</button>
+            </div>
+            <button class="icon-btn" id="ag-prev" aria-label="Précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <button class="btn ghost small" id="ag-today">Aujourd'hui</button>
+            <button class="icon-btn" id="ag-next" aria-label="Suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+            <span class="day-label" id="ag-label"></span>
+          </div>
+          <div id="agenda-day-wrap">
+            <div class="card">
+              <div id="agenda-day-list"></div>
+            </div>
+            <div class="card">
+              <h3>Salle d'attente — aujourd'hui</h3>
+              <div class="card-sub">Ordre d'arrivée prévu. Lancez la consultation quand le patient est appelé.</div>
+              <div id="agenda-wait-list"></div>
+            </div>
+          </div>
+          <div id="agenda-week-wrap" hidden>
+            <div class="week-grid" id="week-grid"></div>
+          </div>
+        </section>
+
+        <!-- ============ PATIENTS ============ -->
+        <section class="view" id="view-patients">
+          <div class="page-head">
+            <div>
+              <h2>Patients</h2>
+              <div class="sub" id="patients-count"></div>
+            </div>
+            <div class="head-actions">
+              <button class="btn" id="patients-btn-add">+ Nouveau patient</button>
+            </div>
+          </div>
+          <div id="patients-list-wrap">
+            <div class="search-bar">
+              <input type="search" id="patient-search" placeholder="Rechercher un patient (nom, téléphone)…" />
+            </div>
+            <div class="card" style="padding:8px 16px;">
+              <table class="resp">
+                <thead><tr><th>Patient</th><th>Âge</th><th>Téléphone</th><th>Dernière visite</th><th>Visites</th><th></th></tr></thead>
+                <tbody id="patients-tbody"></tbody>
+              </table>
+              <div class="empty" id="patients-empty" hidden>Aucun patient trouvé.</div>
+            </div>
+          </div>
+          <div id="patient-detail" hidden></div>
+        </section>
+
+        <!-- ============ CONSULTATIONS ============ -->
+        <section class="view" id="view-consultations">
+          <div class="page-head">
+            <div>
+              <h2>Consultations</h2>
+              <div class="sub">Comptes rendus et ordonnances</div>
+            </div>
+            <div class="head-actions">
+              <button class="btn" id="consult-btn-add">+ Nouvelle consultation</button>
+            </div>
+          </div>
+          <div class="card" style="padding:8px 16px;">
+            <table class="resp">
+              <thead><tr><th>Date</th><th>Patient</th><th>Motif</th><th>Diagnostic</th><th>Prix</th><th>Paiement</th><th></th></tr></thead>
+              <tbody id="consult-tbody"></tbody>
+            </table>
+            <div class="empty" id="consult-empty" hidden>Aucune consultation enregistrée.</div>
+          </div>
+        </section>
+
+        <!-- ============ CAISSE ============ -->
+        <section class="view" id="view-caisse">
+          <div class="page-head">
+            <div>
+              <h2>Caisse</h2>
+              <div class="sub">Paiements des consultations</div>
+            </div>
+            <div class="head-actions">
+              <input type="date" id="caisse-date" style="background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:40px;" />
+              <button class="btn ghost" id="caisse-all">Toutes les dates</button>
+            </div>
+          </div>
+          <div class="caisse-stats">
+            <div class="stat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg></div><div><div class="num" id="caisse-encaisse">0 DH</div><div class="lbl">Encaissé (période)</div></div></div>
+            <div class="stat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><div><div class="num" id="caisse-attente">0 DH</div><div class="lbl">En attente de paiement</div></div></div>
+            <div class="stat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18M8 15v3M13 10v8M18 6v12"/></svg></div><div><div class="num" id="caisse-total">0 DH</div><div class="lbl">Total facturé (période)</div></div></div>
+          </div>
+          <div class="card" style="padding:8px 16px;">
+            <table class="resp">
+              <thead><tr><th>Date</th><th>Patient</th><th>Consultation</th><th>Montant</th><th>Statut</th><th></th></tr></thead>
+              <tbody id="caisse-tbody"></tbody>
+            </table>
+            <div class="empty" id="caisse-empty" hidden>Aucun paiement sur cette période.</div>
+          </div>
+        </section>
+
+        <!-- ============ PARAMÈTRES ============ -->
+        <section class="view" id="view-parametres">
+          <div class="page-head">
+            <div>
+              <h2>Paramètres</h2>
+              <div class="sub">Informations du cabinet — utilisées sur les ordonnances</div>
+            </div>
+          </div>
+          <div class="card" style="max-width:640px;">
+            <h3>Le cabinet</h3>
+            <div class="card-sub">Ces informations apparaissent dans l'en-tête des ordonnances imprimées.</div>
+            <form id="settings-form">
+              <div class="field"><label for="set-clinic">Nom du cabinet / de la clinique</label><input id="set-clinic" required /></div>
+              <div class="form-grid">
+                <div class="field"><label for="set-doctor">Nom du médecin</label><input id="set-doctor" required /></div>
+                <div class="field"><label for="set-spec">Spécialité</label><input id="set-spec" /></div>
+              </div>
+              <div class="form-grid">
+                <div class="field"><label for="set-address">Adresse</label><input id="set-address" /></div>
+                <div class="field"><label for="set-phone">Téléphone du cabinet</label><input id="set-phone" /></div>
+              </div>
+              <div class="field"><label for="set-price">Tarif de consultation par défaut (DH)</label><input id="set-price" type="number" min="0" step="10" /></div>
+              <div class="modal-actions" style="justify-content:flex-start;">
+                <button type="submit" class="btn">Enregistrer</button>
+              </div>
+            </form>
+          </div>
+          <div class="card" style="max-width:640px;">
+            <h3>Apparence du tableau de bord</h3>
+            <div class="card-sub">Choisissez le style du tableau de bord. Le choix est conservé dans ce navigateur.</div>
+            <div class="theme-picker" role="group" aria-label="Style du tableau de bord">
+              <button type="button" class="theme-opt" data-theme-opt="a" aria-pressed="true">
+                <span class="theme-dot theme-dot-a"></span>
+                <span class="theme-name">A · Efferd Clair</span>
+                <span class="theme-desc">Verre dépoli, halo pastel, accent vert</span>
+                <span class="theme-check">✓ Actuel</span>
+              </button>
+              <button type="button" class="theme-opt" data-theme-opt="b" aria-pressed="false">
+                <span class="theme-dot theme-dot-b"></span>
+                <span class="theme-name">B · Clair premium</span>
+                <span class="theme-desc">Fond ivoire, doré, titres serif</span>
+                <span class="theme-check">✓ Actuel</span>
+              </button>
+              <button type="button" class="theme-opt" data-theme-opt="c" aria-pressed="false">
+                <span class="theme-dot theme-dot-c"></span>
+                <span class="theme-name">C · Couleur par système</span>
+                <span class="theme-desc">Fond clair, identité bleue Clinique</span>
+                <span class="theme-check">✓ Actuel</span>
+              </button>
+            </div>
+          </div>
+          <div class="card" style="max-width:640px;">
+            <h3>Données de démonstration</h3>
+            <div class="card-sub">Toutes les données sont conservées dans ce navigateur. Vous pouvez repartir de la démo d'origine à tout moment.</div>
+            <button class="btn danger" id="btn-reset">Réinitialiser les données de démonstration</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Modal root -->
+    <div class="overlay" id="overlay"><div class="modal" id="modal-box"></div></div>
+    <div class="toast" id="toast"></div>
+
+    <script>
+    (function(){
+      "use strict";
+      var LS_KEY = "cliniqueManagerDataV1";
+
+      /* ---------- Date helpers ---------- */
+      function pad(n){ return (n<10?"0":"")+n; }
+      function toStr(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+      function todayStr(){ return toStr(new Date()); }
+      function addDays(str, n){ var d = new Date(str+"T12:00:00"); d.setDate(d.getDate()+n); return toStr(d); }
+      function fmtDate(str){
+        if(!str) return "—";
+        var d = new Date(str+"T12:00:00");
+        return d.toLocaleDateString("fr-FR",{weekday:"long", day:"numeric", month:"long", year:"numeric"});
+      }
+      function fmtDateShort(str){
+        if(!str) return "—";
+        var d = new Date(str+"T12:00:00");
+        return d.toLocaleDateString("fr-FR",{day:"2-digit", month:"2-digit", year:"numeric"});
+      }
+      function esc(s){
+        return String(s==null?"":s).replace(/[&<>"']/g, function(c){
+          return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+        });
+      }
+      function money(n){ return (Number(n)||0).toLocaleString("fr-FR") + " DH"; }
+      function uid(){ return "id" + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+
+      /* ---------- Seed data ---------- */
+      function seed(){
+        var T = todayStr();
+        var patients = [
+          {id:"p1",  nom:"Fatima Zahra El Amrani", age:34, sexe:"F", tel:"06 61 24 85 90", antecedents:"Aucun antécédent notable.", groupe:"O+"},
+          {id:"p2",  nom:"Youssef Benali",         age:45, sexe:"M", tel:"06 70 33 12 47", antecedents:"Hypertension artérielle suivie depuis 2021.", groupe:"A+"},
+          {id:"p3",  nom:"Khadija Mansouri",       age:28, sexe:"F", tel:"06 55 90 21 38", antecedents:"Allergie à la pénicilline.", groupe:"B+"},
+          {id:"p4",  nom:"Omar El Fassi",          age:52, sexe:"M", tel:"06 66 78 40 15", antecedents:"Diabète de type 2, sous metformine.", groupe:"O-"},
+          {id:"p5",  nom:"Salma Berrada",          age:19, sexe:"F", tel:"07 07 14 62 99", antecedents:"Asthme léger dans l'enfance.", groupe:"AB+"},
+          {id:"p6",  nom:"Hassan Alaoui",          age:67, sexe:"M", tel:"06 62 45 08 73", antecedents:"Cholestérol élevé, ancien fumeur.", groupe:"A-"},
+          {id:"p7",  nom:"Nadia Cherkaoui",        age:41, sexe:"F", tel:"06 78 29 55 04", antecedents:"Migraines chroniques.", groupe:"O+"},
+          {id:"p8",  nom:"Mehdi Tazi",             age:30, sexe:"M", tel:"06 99 41 27 66", antecedents:"Entorse de la cheville (2023).", groupe:"B-"},
+          {id:"p9",  nom:"Sara El Idrissi",        age:25, sexe:"F", tel:"06 60 18 93 52", antecedents:"Aucun antécédent notable.", groupe:"A+"},
+          {id:"p10", nom:"Karim Bennani",          age:38, sexe:"M", tel:"06 71 56 34 20", antecedents:"Reflux gastro-œsophagien.", groupe:"O+"},
+          {id:"p11", nom:"Laila Haddad",           age:56, sexe:"F", tel:"06 63 87 71 45", antecedents:"Hypothyroïdie, sous lévothyroxine.", groupe:"AB-"},
+          {id:"p12", nom:"Amine Rami",             age:12, sexe:"M", tel:"06 64 20 19 88", antecedents:"Vaccins à jour. Suivi pédiatrique régulier.", groupe:"B+"}
+        ];
+        var appointments = [
+          {id:uid(), patientId:"p2", date:T, heure:"09:00", motif:"Contrôle tension artérielle", statut:"termine"},
+          {id:uid(), patientId:"p5", date:T, heure:"09:30", motif:"Douleurs abdominales", statut:"termine"},
+          {id:uid(), patientId:"p1", date:T, heure:"10:00", motif:"Consultation de suivi", statut:"confirme"},
+          {id:uid(), patientId:"p8", date:T, heure:"10:30", motif:"Douleur au genou", statut:"confirme"},
+          {id:uid(), patientId:"p3", date:T, heure:"11:00", motif:"Certificat médical", statut:"attente"},
+          {id:uid(), patientId:"p12", date:T, heure:"11:30", motif:"Fièvre et toux", statut:"attente"},
+          {id:uid(), patientId:"p7", date:T, heure:"15:00", motif:"Migraine persistante", statut:"confirme"},
+          {id:uid(), patientId:"p10", date:T, heure:"16:00", motif:"Brûlures d'estomac", statut:"attente"},
+          {id:uid(), patientId:"p4", date:addDays(T,1), heure:"09:00", motif:"Contrôle glycémie", statut:"confirme"},
+          {id:uid(), patientId:"p9", date:addDays(T,1), heure:"09:30", motif:"Première consultation", statut:"attente"},
+          {id:uid(), patientId:"p6", date:addDays(T,1), heure:"10:30", motif:"Bilan annuel", statut:"confirme"},
+          {id:uid(), patientId:"p11", date:addDays(T,1), heure:"11:00", motif:"Renouvellement d'ordonnance", statut:"attente"},
+          {id:uid(), patientId:"p2", date:addDays(T,-1), heure:"09:30", motif:"Contrôle tension artérielle", statut:"termine"},
+          {id:uid(), patientId:"p7", date:addDays(T,-1), heure:"10:00", motif:"Migraine", statut:"annule"}
+        ];
+        var consultations = [
+          {id:uid(), patientId:"p2", date:T, heure:"09:00", motif:"Contrôle tension artérielle",
+           diagnostic:"Tension stabilisée à 13/8. Poursuite du traitement en cours.",
+           notes:"Patient discipliné, bonne observance. Prochain contrôle dans 3 mois.",
+           ordonnance:[{medicament:"Amlodipine 5 mg", posologie:"1 comprimé le matin, pendant 3 mois"}],
+           prix:200, paye:true},
+          {id:uid(), patientId:"p5", date:T, heure:"09:30", motif:"Douleurs abdominales",
+           diagnostic:"Gastrite légère probable, liée au stress.",
+           notes:"Éviter les anti-inflammatoires. Revoir si les douleurs persistent au-delà d'une semaine.",
+           ordonnance:[
+             {medicament:"Oméprazole 20 mg", posologie:"1 gélule le matin à jeun, pendant 14 jours"},
+             {medicament:"Smecta (poudre pour suspension)", posologie:"1 sachet, 2 fois par jour, pendant 5 jours"}
+           ],
+           prix:200, paye:false},
+          {id:uid(), patientId:"p4", date:addDays(T,-2), heure:"10:00", motif:"Suivi diabète",
+           diagnostic:"Glycémie à jeun à 1,18 g/L. Équilibre satisfaisant.",
+           notes:"Poursuivre l'activité physique. Bilan HbA1c à refaire dans 3 mois.",
+           ordonnance:[{medicament:"Metformine 850 mg", posologie:"1 comprimé matin et soir, pendant 3 mois"}],
+           prix:200, paye:true},
+          {id:uid(), patientId:"p3", date:addDays(T,-4), heure:"11:00", motif:"Infection urinaire",
+           diagnostic:"Cystite simple, sans fièvre.",
+           notes:"Hydratation abondante conseillée. Contrôle si fièvre ou douleur lombaire.",
+           ordonnance:[
+             {medicament:"Fosfomycine 3 g", posologie:"1 sachet en prise unique, le soir"},
+             {medicament:"Paracétamol 1 g", posologie:"1 comprimé si douleur, maximum 3 par jour"}
+           ],
+           prix:250, paye:true},
+          {id:uid(), patientId:"p6", date:addDays(T,-6), heure:"09:30", motif:"Douleurs lombaires",
+           diagnostic:"Lombalgie commune, sans signe de gravité.",
+           notes:"Repos relatif, éviter les charges lourdes. Kinésithérapie si pas d'amélioration.",
+           ordonnance:[
+             {medicament:"Paracétamol 1 g", posologie:"1 comprimé, 3 fois par jour, pendant 5 jours"},
+             {medicament:"Diclofénac gel 1 %", posologie:"Application locale, 2 fois par jour, pendant 7 jours"}
+           ],
+           prix:200, paye:true}
+        ];
+        return {
+          settings:{
+            clinic:"Cabinet Médical Al Amal",
+            doctor:"Dr Salma Benjelloun",
+            spec:"Médecine générale",
+            address:"Avenue Mohamed V, Dakhla 73000",
+            phone:"05 28 93 00 00",
+            defaultPrice:200
+          },
+          patients:patients,
+          appointments:appointments,
+          consultations:consultations
+        };
+      }
+
+      /* ---------- State ---------- */
+      var state;
+      try{
+        var raw = localStorage.getItem(LS_KEY);
+        state = raw ? JSON.parse(raw) : seed();
+        if(!state || !state.patients){ state = seed(); }
+      }catch(e){ state = seed(); }
+      function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
+
+      /* ---------- Thème (A = Efferd Clair par défaut, B = Clair premium, C = Couleur par système) ---------- */
+      var THEME_KEY = "cliniqueManagerThemeV1";
+      var THEMES = ["a","b","c"];
+      function currentTheme(){
+        try{
+          var t = localStorage.getItem(THEME_KEY);
+          return THEMES.indexOf(t) !== -1 ? t : "a";
+        }catch(e){ return "a"; }
+      }
+      function applyTheme(t){
+        if(THEMES.indexOf(t) === -1) t = "a";
+        document.documentElement.setAttribute("data-theme", t);
+        try{ localStorage.setItem(THEME_KEY, t); }catch(e){}
+        document.querySelectorAll("[data-theme-opt]").forEach(function(b){
+          b.setAttribute("aria-pressed", b.dataset.themeOpt === t ? "true" : "false");
+        });
+      }
+      document.querySelectorAll("[data-theme-opt]").forEach(function(b){
+        b.addEventListener("click", function(){
+          applyTheme(b.dataset.themeOpt);
+          toast("Thème appliqué.");
+        });
+      });
+
+      var agendaMode = "day";
+      var agendaDate = todayStr();
+      var caisseFilter = todayStr(); // null = toutes
+      var currentPatientId = null;
+
+      /* ---------- DOM helpers ---------- */
+      function $(id){ return document.getElementById(id); }
+      function patientById(id){ for(var i=0;i<state.patients.length;i++){ if(state.patients[i].id===id) return state.patients[i]; } return null; }
+      function initials(name){ return name.split(" ").filter(Boolean).slice(0,2).map(function(w){return w[0];}).join("").toUpperCase(); }
+      var STATUS_LABEL = {confirme:"Confirmé", attente:"En attente", annule:"Annulé", termine:"Terminé"};
+      function statusPill(s){ return '<span class="pill '+s+'">'+STATUS_LABEL[s]+'</span>'; }
+      function toast(msg){
+        var t = $("toast"); t.textContent = msg; t.classList.add("show");
+        setTimeout(function(){ t.classList.remove("show"); }, 2600);
+      }
+      function apptsOn(dateStr){
+        return state.appointments.filter(function(a){ return a.date===dateStr; })
+          .sort(function(a,b){ return a.heure < b.heure ? -1 : 1; });
+      }
+      function consultsOf(patientId){
+        return state.consultations.filter(function(c){ return c.patientId===patientId; })
+          .sort(function(a,b){ return (b.date+b.heure) < (a.date+a.heure) ? -1 : 1; });
+      }
+      function lastVisit(patientId){
+        var cs = consultsOf(patientId);
+        return cs.length ? cs[0].date : null;
+      }
+
+      /* ---------- Modal ---------- */
+      function openModal(html, wide){
+        var box = $("modal-box");
+        box.className = "modal" + (wide ? " wide" : "");
+        box.innerHTML = html;
+        $("overlay").classList.add("open");
+      }
+      function closeModal(){ $("overlay").classList.remove("open"); $("modal-box").innerHTML=""; }
+      $("overlay").addEventListener("click", function(e){ if(e.target === $("overlay")) closeModal(); });
+      document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeModal(); });
+
+      function confirmModal(title, text, okLabel, onOk){
+        openModal(
+          "<h3>"+esc(title)+"</h3><div class='m-sub'>"+esc(text)+"</div>"+
+          "<div class='modal-actions'><button class='btn ghost' id='cf-no'>Annuler</button>"+
+          "<button class='btn danger' id='cf-yes'>"+esc(okLabel)+"</button></div>"
+        );
+        $("cf-no").onclick = closeModal;
+        $("cf-yes").onclick = function(){ closeModal(); onOk(); };
+      }
+
+      /* ---------- Navigation ---------- */
+      function showView(name){
+        var btns = document.querySelectorAll("#main-nav button");
+        btns.forEach(function(b){ b.classList.toggle("active", b.dataset.view === name); });
+        document.querySelectorAll(".view").forEach(function(v){ v.classList.remove("active"); });
+        $("view-"+name).classList.add("active");
+        if(name === "dashboard") renderDashboard();
+        if(name === "agenda") renderAgenda();
+        if(name === "patients") renderPatients();
+        if(name === "consultations") renderConsultations();
+        if(name === "caisse") renderCaisse();
+        if(name === "parametres") renderSettings();
+        window.scrollTo(0,0);
+      }
+      document.querySelectorAll("#main-nav button").forEach(function(b){
+        b.addEventListener("click", function(){ showView(b.dataset.view); });
+      });
+
+      function applyBranding(){
+        $("brand-name").textContent = state.settings.clinic || "Clinique Manager";
+        $("side-doctor").textContent = state.settings.doctor || "";
+        $("side-clinic").textContent = (state.settings.spec || "Cabinet médical") + " · Dakhla";
+        var waiting = apptsOn(todayStr()).filter(function(a){ return a.statut==="confirme" || a.statut==="attente"; }).length;
+        var badge = $("nav-badge-rdv");
+        badge.hidden = waiting === 0;
+        badge.textContent = waiting;
+      }
+
+      /* ---------- Dashboard ---------- */
+      function apptRowHTML(a, withActions){
+        var p = patientById(a.patientId);
+        var html = '<div class="appt-row"><div class="appt-time">'+esc(a.heure)+'</div>'+
+          '<div class="appt-main"><div class="who">'+esc(p ? p.nom : "Patient supprimé")+'</div>'+
+          '<div class="why">'+esc(a.motif)+'</div></div>'+ statusPill(a.statut);
+        if(withActions && a.statut !== "termine" && a.statut !== "annule"){
+          html += '<div class="appt-actions"><button class="btn small" data-act="consult" data-id="'+a.id+'">Consulter</button></div>';
+        }
+        return html + "</div>";
+      }
+      function waitingListHTML(el, appts){
+        var waiting = appts.filter(function(a){ return a.statut==="confirme" || a.statut==="attente"; });
+        if(!waiting.length){ el.innerHTML = '<div class="empty">La salle d\'attente est vide.</div>'; return; }
+        el.innerHTML = waiting.map(function(a, i){
+          var p = patientById(a.patientId);
+          return '<div class="appt-row"><span class="wait-num">'+(i+1)+'</span>'+
+            '<div class="appt-main"><div class="who">'+esc(p ? p.nom : "—")+'</div>'+
+            '<div class="why">'+esc(a.heure)+' · '+esc(a.motif)+'</div></div>'+ statusPill(a.statut)+
+            '<div class="appt-actions"><button class="btn small" data-act="consult" data-id="'+a.id+'">Consulter</button></div></div>';
+        }).join("");
+        bindConsultButtons(el);
+      }
+      function bindConsultButtons(scope){
+        scope.querySelectorAll('[data-act="consult"]').forEach(function(btn){
+          btn.addEventListener("click", function(){
+            var a = state.appointments.filter(function(x){ return x.id === btn.dataset.id; })[0];
+            if(a) openConsultationForm(null, a);
+          });
+        });
+      }
+      function renderDashboard(){
+        var T = todayStr();
+        $("dash-date").textContent = fmtDate(T);
+        var todays = apptsOn(T).filter(function(a){ return a.statut !== "annule"; });
+        $("stat-rdv").textContent = todays.length;
+        $("stat-patients").textContent = state.patients.length;
+        var consultsToday = state.consultations.filter(function(c){ return c.date === T; });
+        $("stat-consult").textContent = consultsToday.length;
+        var recettes = consultsToday.filter(function(c){ return c.paye; }).reduce(function(s,c){ return s + (Number(c.prix)||0); }, 0);
+        $("stat-recettes").textContent = money(recettes);
+        var list = $("dash-rdv-list");
+        var all = apptsOn(T);
+        list.innerHTML = all.length ? all.map(function(a){ return apptRowHTML(a, true); }).join("") : '<div class="empty">Aucun rendez-vous aujourd\'hui.</div>';
+        bindConsultButtons(list);
+        waitingListHTML($("dash-wait-list"), all);
+        var recent = state.consultations.slice().sort(function(a,b){ return (b.date+b.heure) < (a.date+a.heure) ? -1 : 1; }).slice(0,5);
+        $("dash-consult-list").innerHTML = recent.length ? recent.map(function(c){
+          var p = patientById(c.patientId);
+          return '<div class="hist-item"><div class="hd"><span class="dt">'+esc(p ? p.nom : "—")+' — '+esc(c.motif)+'</span><span>'+fmtDateShort(c.date)+' · '+money(c.prix)+' '+(c.paye ? '<span class="pill paye">Payé</span>' : '<span class="pill impaye">Impayé</span>')+'</span></div>'+
+            '<div class="diag">'+esc(c.diagnostic)+'</div></div>';
+        }).join("") : '<div class="empty">Aucune consultation pour le moment.</div>';
+        applyBranding();
+      }
+
+      /* ---------- Agenda ---------- */
+      function renderAgenda(){
+        $("seg-day").classList.toggle("active", agendaMode === "day");
+        $("seg-week").classList.toggle("active", agendaMode === "week");
+        $("agenda-day-wrap").hidden = agendaMode !== "day";
+        $("agenda-week-wrap").hidden = agendaMode !== "week";
+        if(agendaMode === "day"){
+          $("ag-label").textContent = fmtDate(agendaDate);
+          var list = apptsOn(agendaDate);
+          var el = $("agenda-day-list");
+          el.innerHTML = list.length ? list.map(function(a){
+            var p = patientById(a.patientId);
+            return '<div class="appt-row"><div class="appt-time">'+esc(a.heure)+'</div>'+
+              '<div class="appt-main"><div class="who">'+esc(p ? p.nom : "Patient supprimé")+'</div>'+
+              '<div class="why">'+esc(a.motif)+(p ? " · " + esc(p.tel) : "")+'</div></div>'+
+              '<select class="status-select" data-appt="'+a.id+'" aria-label="Statut du rendez-vous">'+
+                ["confirme","attente","termine","annule"].map(function(s){
+                  return '<option value="'+s+'"'+(a.statut===s?" selected":"")+'>'+STATUS_LABEL[s]+'</option>';
+                }).join("")+
+              '</select>'+
+              (a.statut !== "termine" && a.statut !== "annule" ? '<button class="btn small" data-act="consult" data-id="'+a.id+'">Consulter</button>' : '')+
+              '<button class="icon-btn" data-act="del" data-id="'+a.id+'" aria-label="Supprimer le rendez-vous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button>'+
+              '</div>';
+          }).join("") : '<div class="empty">Aucun rendez-vous ce jour-là.</div>';
+          el.querySelectorAll(".status-select").forEach(function(sel){
+            sel.addEventListener("change", function(){
+              var a = state.appointments.filter(function(x){ return x.id === sel.dataset.appt; })[0];
+              if(a){ a.statut = sel.value; save(); renderAgenda(); renderDashboardBadgeOnly(); toast("Statut mis à jour."); }
+            });
+          });
+          el.querySelectorAll('[data-act="del"]').forEach(function(btn){
+            btn.addEventListener("click", function(){
+              confirmModal("Supprimer ce rendez-vous ?", "Le rendez-vous sera définitivement supprimé de l'agenda.", "Supprimer", function(){
+                state.appointments = state.appointments.filter(function(x){ return x.id !== btn.dataset.id; });
+                save(); renderAgenda(); toast("Rendez-vous supprimé.");
+              });
+            });
+          });
+          bindConsultButtons(el);
+          waitingListHTML($("agenda-wait-list"), apptsOn(todayStr()));
+        } else {
+          var monday = mondayOf(agendaDate);
+          var sunday = addDays(monday, 6);
+          $("ag-label").textContent = "Semaine du " + fmtDateShort(monday) + " au " + fmtDateShort(sunday);
+          var grid = $("week-grid");
+          var html = "";
+          for(var i=0;i<7;i++){
+            var d = addDays(monday, i);
+            var dayName = new Date(d+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"long"});
+            var dnum = new Date(d+"T12:00:00").getDate();
+            var list2 = apptsOn(d);
+            html += '<div class="week-day'+(d===todayStr() ? " today" : "")+'"><h4>'+esc(dayName)+'</h4><div class="dnum">'+dnum+'</div>';
+            if(!list2.length) html += '<div style="color:var(--muted);font-size:12.5px;">Aucun rendez-vous</div>';
+            list2.forEach(function(a){
+              var p = patientById(a.patientId);
+              html += '<div class="week-appt '+a.statut+'" data-day="'+d+'"><span class="t">'+esc(a.heure)+'</span> '+esc(p ? p.nom : "—")+'<br><span style="color:var(--muted)">'+esc(a.motif)+'</span></div>';
+            });
+            html += "</div>";
+          }
+          grid.innerHTML = html;
+          grid.querySelectorAll(".week-appt").forEach(function(card){
+            card.addEventListener("click", function(){ agendaDate = card.dataset.day; agendaMode = "day"; renderAgenda(); });
+          });
+        }
+        applyBranding();
+      }
+      function renderDashboardBadgeOnly(){ applyBranding(); }
+      function mondayOf(str){
+        var d = new Date(str+"T12:00:00");
+        var day = d.getDay(); // 0 = dimanche
+        var diff = (day === 0 ? -6 : 1 - day);
+        d.setDate(d.getDate() + diff);
+        return toStr(d);
+      }
+      $("seg-day").addEventListener("click", function(){ agendaMode = "day"; renderAgenda(); });
+      $("seg-week").addEventListener("click", function(){ agendaMode = "week"; renderAgenda(); });
+      $("ag-today").addEventListener("click", function(){ agendaDate = todayStr(); renderAgenda(); });
+      $("ag-prev").addEventListener("click", function(){ agendaDate = addDays(agendaDate, agendaMode === "week" ? -7 : -1); renderAgenda(); });
+      $("ag-next").addEventListener("click", function(){ agendaDate = addDays(agendaDate, agendaMode === "week" ? 7 : 1); renderAgenda(); });
+
+      /* ---------- Appointment form ---------- */
+      function patientOptions(selectedId){
+        return state.patients.slice().sort(function(a,b){ return a.nom < b.nom ? -1 : 1; }).map(function(p){
+          return '<option value="'+p.id+'"'+(p.id===selectedId ? " selected" : "")+'>'+esc(p.nom)+'</option>';
+        }).join("");
+      }
+      function openAppointmentForm(prefillDate){
+        openModal(
+          "<h3>Nouveau rendez-vous</h3><div class='m-sub'>Planifier une visite au cabinet.</div>"+
+          "<form id='appt-form'>"+
+          "<div class='field'><label for='af-patient'>Patient</label><select id='af-patient' required>"+patientOptions(null)+"</select></div>"+
+          "<div class='form-grid'>"+
+          "<div class='field'><label for='af-date'>Date</label><input id='af-date' type='date' required value='"+esc(prefillDate || todayStr())+"'></div>"+
+          "<div class='field'><label for='af-heure'>Heure</label><input id='af-heure' type='time' required value='10:00'></div>"+
+          "</div>"+
+          "<div class='field'><label for='af-motif'>Motif de la visite</label><input id='af-motif' required placeholder='Ex. : contrôle, douleur, certificat…'></div>"+
+          "<div class='field'><label for='af-statut'>Statut</label><select id='af-statut'><option value='confirme'>Confirmé</option><option value='attente'>En attente</option></select></div>"+
+          "<div class='modal-actions'><button type='button' class='btn ghost' id='af-cancel'>Annuler</button><button type='submit' class='btn'>Ajouter le rendez-vous</button></div>"+
+          "</form>"
+        );
+        $("af-cancel").onclick = closeModal;
+        $("appt-form").addEventListener("submit", function(e){
+          e.preventDefault();
+          var newDate = $("af-date").value;
+          state.appointments.push({
+            id: uid(), patientId: $("af-patient").value,
+            date: newDate, heure: $("af-heure").value,
+            motif: $("af-motif").value.trim(), statut: $("af-statut").value
+          });
+          save(); closeModal();
+          if(newDate) agendaDate = newDate;
+          toast("Rendez-vous ajouté.");
+          if($("view-agenda").classList.contains("active")) renderAgenda(); else renderDashboard();
+          applyBranding();
+        });
+      }
+
+      /* ---------- Patients ---------- */
+      function renderPatients(){
+        if(currentPatientId){ renderPatientDetail(); return; }
+        $("patients-list-wrap").hidden = false;
+        $("patient-detail").hidden = true;
+        var q = ($("patient-search").value || "").toLowerCase().trim();
+        var list = state.patients.filter(function(p){
+          return !q || p.nom.toLowerCase().indexOf(q) !== -1 || p.tel.replace(/\s/g,"").indexOf(q.replace(/\s/g,"")) !== -1;
+        }).sort(function(a,b){ return a.nom < b.nom ? -1 : 1; });
+        $("patients-count").textContent = state.patients.length + " patient" + (state.patients.length > 1 ? "s" : "") + " au total";
+        $("patients-empty").hidden = list.length > 0;
+        $("patients-tbody").innerHTML = list.map(function(p){
+          var lv = lastVisit(p.id);
+          var nb = consultsOf(p.id).length;
+          return '<tr class="clickable" data-patient="'+p.id+'">'+
+            '<td data-l="Patient"><div class="patient-cell"><span class="avatar">'+esc(initials(p.nom))+'</span><span><span class="nm">'+esc(p.nom)+'</span><br><span class="meta">'+esc(p.sexe === "F" ? "Femme" : "Homme")+' · Groupe '+esc(p.groupe || "—")+'</span></span></div></td>'+
+            '<td data-l="Âge">'+p.age+' ans</td>'+
+            '<td data-l="Téléphone">'+esc(p.tel)+'</td>'+
+            '<td data-l="Dernière visite">'+(lv ? fmtDateShort(lv) : "—")+'</td>'+
+            '<td data-l="Visites">'+nb+'</td>'+
+            '<td><button class="btn ghost small" data-open="'+p.id+'">Dossier</button></td></tr>';
+        }).join("");
+        $("patients-tbody").querySelectorAll("tr").forEach(function(tr){
+          tr.addEventListener("click", function(){ currentPatientId = tr.dataset.patient; renderPatientDetail(); });
+        });
+      }
+      $("patient-search").addEventListener("input", renderPatients);
+
+      function renderPatientDetail(){
+        var p = patientById(currentPatientId);
+        if(!p){ currentPatientId = null; renderPatients(); return; }
+        $("patients-list-wrap").hidden = true;
+        var el = $("patient-detail");
+        el.hidden = false;
+        var consults = consultsOf(p.id);
+        var appts = state.appointments.filter(function(a){ return a.patientId === p.id; })
+          .sort(function(a,b){ return (b.date+b.heure) < (a.date+a.heure) ? -1 : 1; });
+        el.innerHTML =
+          '<button class="btn ghost small" id="pd-back" style="margin-bottom:14px;">← Retour à la liste</button>'+
+          '<div class="card"><div class="detail-head"><span class="avatar">'+esc(initials(p.nom))+'</span>'+
+          '<div style="flex:1;min-width:200px;"><h3 style="font-size:21px;">'+esc(p.nom)+'</h3>'+
+          '<div style="color:var(--muted);font-size:13.5px;">Dossier patient · '+consults.length+' consultation'+(consults.length>1?"s":"")+'</div></div>'+
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn small" id="pd-rdv">+ Rendez-vous</button>'+
+          '<button class="btn ghost small" id="pd-consult">+ Consultation</button>'+
+          '<button class="btn ghost small" id="pd-edit">Modifier</button>'+
+          '<button class="btn danger small" id="pd-del">Supprimer</button></div></div>'+
+          '<div class="kv">'+
+          '<div><div class="k">Âge</div><div class="v">'+p.age+' ans</div></div>'+
+          '<div><div class="k">Sexe</div><div class="v">'+(p.sexe === "F" ? "Femme" : "Homme")+'</div></div>'+
+          '<div><div class="k">Téléphone</div><div class="v">'+esc(p.tel)+'</div></div>'+
+          '<div><div class="k">Groupe sanguin</div><div class="v">'+esc(p.groupe || "—")+'</div></div>'+
+          '</div>'+
+          '<div class="field" style="margin-bottom:0;"><label>Antécédents médicaux</label><div style="background:var(--surface-2);border-radius:8px;padding:11px 13px;">'+esc(p.antecedents || "Aucun antécédent renseigné.")+'</div></div>'+
+          '</div>'+
+          '<div class="two-col"><div class="card"><h3>Historique des consultations</h3><div class="card-sub">Toutes les visites enregistrées pour ce patient.</div>'+
+          (consults.length ? consults.map(function(c){
+            return '<div class="hist-item"><div class="hd"><span class="dt">'+fmtDateShort(c.date)+' · '+esc(c.heure || "")+'</span><span>'+money(c.prix)+' '+(c.paye ? '<span class="pill paye">Payé</span>' : '<span class="pill impaye">Impayé</span>')+'</span></div>'+
+            '<div style="font-weight:700;margin-top:2px;">'+esc(c.motif)+'</div><div class="diag">'+esc(c.diagnostic)+'</div>'+
+            (c.ordonnance && c.ordonnance.length ? '<button class="btn ghost small" data-ordo="'+c.id+'" style="margin-top:7px;">Voir l\'ordonnance</button>' : '')+
+            '</div>';
+          }).join("") : '<div class="empty">Aucune consultation enregistrée.</div>')+
+          '</div>'+
+          '<div class="card"><h3>Rendez-vous</h3><div class="card-sub">Historique et rendez-vous à venir.</div>'+
+          (appts.length ? appts.map(function(a){ return apptRowHTML(a, false); }).join("") : '<div class="empty">Aucun rendez-vous.</div>')+
+          '</div></div>';
+        $("pd-back").onclick = function(){ currentPatientId = null; renderPatients(); };
+        $("pd-edit").onclick = function(){ openPatientForm(p); };
+        $("pd-del").onclick = function(){
+          confirmModal("Supprimer ce dossier patient ?", "Le patient « " + p.nom + " » ainsi que l'accès rapide à son historique seront supprimés. Cette action est définitive.", "Supprimer", function(){
+            state.patients = state.patients.filter(function(x){ return x.id !== p.id; });
+            state.appointments = state.appointments.filter(function(x){ return x.patientId !== p.id; });
+            state.consultations = state.consultations.filter(function(x){ return x.patientId !== p.id; });
+            currentPatientId = null; save(); renderPatients(); toast("Dossier patient supprimé.");
+          });
+        };
+        $("pd-rdv").onclick = function(){ openAppointmentForm(todayStr()); var sel = $("af-patient"); if(sel) sel.value = p.id; };
+        $("pd-consult").onclick = function(){ openConsultationForm(null, null, p.id); };
+        el.querySelectorAll("[data-ordo]").forEach(function(btn){
+          btn.addEventListener("click", function(){
+            var c = state.consultations.filter(function(x){ return x.id === btn.dataset.ordo; })[0];
+            if(c) openOrdonnance(c);
+          });
+        });
+      }
+
+      function openPatientForm(existing){
+        var p = existing || {nom:"", age:"", sexe:"F", tel:"", groupe:"", antecedents:""};
+        openModal(
+          "<h3>"+(existing ? "Modifier le patient" : "Nouveau patient")+"</h3><div class='m-sub'>"+(existing ? "Mettre à jour le dossier." : "Créer un nouveau dossier patient.")+"</div>"+
+          "<form id='patient-form'>"+
+          "<div class='field'><label for='pf-nom'>Nom complet</label><input id='pf-nom' required value='"+esc(p.nom)+"' placeholder='Ex. : Salma Berrada'></div>"+
+          "<div class='form-grid'>"+
+          "<div class='field'><label for='pf-age'>Âge</label><input id='pf-age' type='number' min='0' max='120' required value='"+esc(p.age)+"'></div>"+
+          "<div class='field'><label for='pf-sexe'>Sexe</label><select id='pf-sexe'><option value='F'"+(p.sexe==="F"?" selected":"")+">Femme</option><option value='M'"+(p.sexe==="M"?" selected":"")+">Homme</option></select></div>"+
+          "</div>"+
+          "<div class='form-grid'>"+
+          "<div class='field'><label for='pf-tel'>Téléphone</label><input id='pf-tel' required value='"+esc(p.tel)+"' placeholder='06 XX XX XX XX'></div>"+
+          "<div class='field'><label for='pf-groupe'>Groupe sanguin</label><select id='pf-groupe'>"+
+            ["","A+","A-","B+","B-","AB+","AB-","O+","O-"].map(function(g){ return "<option value='"+g+"'"+(p.groupe===g?" selected":"")+">"+(g || "Non renseigné")+"</option>"; }).join("")+
+          "</select></div></div>"+
+          "<div class='field'><label for='pf-ant'>Antécédents médicaux</label><textarea id='pf-ant' placeholder='Allergies, maladies chroniques, traitements en cours…'>"+esc(p.antecedents)+"</textarea></div>"+
+          "<div class='modal-actions'><button type='button' class='btn ghost' id='pf-cancel'>Annuler</button><button type='submit' class='btn'>"+(existing ? "Enregistrer" : "Créer le dossier")+"</button></div>"+
+          "</form>"
+        );
+        $("pf-cancel").onclick = closeModal;
+        $("patient-form").addEventListener("submit", function(e){
+          e.preventDefault();
+          var data = {
+            nom: $("pf-nom").value.trim(), age: parseInt($("pf-age").value, 10) || 0,
+            sexe: $("pf-sexe").value, tel: $("pf-tel").value.trim(),
+            groupe: $("pf-groupe").value, antecedents: $("pf-ant").value.trim()
+          };
+          if(existing){
+            Object.keys(data).forEach(function(k){ existing[k] = data[k]; });
+            toast("Dossier patient mis à jour.");
+          } else {
+            data.id = uid();
+            state.patients.push(data);
+            toast("Patient ajouté.");
+          }
+          save(); closeModal();
+          if($("view-patients").classList.contains("active")) renderPatients(); else renderDashboard();
+        });
+      }
+
+      /* ---------- Consultations ---------- */
+      function renderConsultations(){
+        var list = state.consultations.slice().sort(function(a,b){ return (b.date+b.heure) < (a.date+a.heure) ? -1 : 1; });
+        $("consult-empty").hidden = list.length > 0;
+        $("consult-tbody").innerHTML = list.map(function(c){
+          var p = patientById(c.patientId);
+          return '<tr>'+
+            '<td data-l="Date">'+fmtDateShort(c.date)+'<br><span style="color:var(--muted);font-size:12.5px;">'+esc(c.heure || "")+'</span></td>'+
+            '<td data-l="Patient"><strong>'+esc(p ? p.nom : "—")+'</strong></td>'+
+            '<td data-l="Motif">'+esc(c.motif)+'</td>'+
+            '<td data-l="Diagnostic"><span style="color:var(--muted)">'+esc(c.diagnostic)+'</span></td>'+
+            '<td data-l="Prix"><strong>'+money(c.prix)+'</strong></td>'+
+            '<td data-l="Paiement">'+(c.paye ? '<span class="pill paye">Payé</span>' : '<span class="pill impaye">Impayé</span>')+'</td>'+
+            '<td><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">'+
+            (c.ordonnance && c.ordonnance.length ? '<button class="btn ghost small" data-ordo="'+c.id+'">Ordonnance</button>' : '')+
+            '<button class="btn ghost small" data-edit="'+c.id+'">Modifier</button></div></td></tr>';
+        }).join("");
+        $("consult-tbody").querySelectorAll("[data-ordo]").forEach(function(btn){
+          btn.addEventListener("click", function(){
+            var c = state.consultations.filter(function(x){ return x.id === btn.dataset.ordo; })[0];
+            if(c) openOrdonnance(c);
+          });
+        });
+        $("consult-tbody").querySelectorAll("[data-edit]").forEach(function(btn){
+          btn.addEventListener("click", function(){
+            var c = state.consultations.filter(function(x){ return x.id === btn.dataset.edit; })[0];
+            if(c) openConsultationForm(c, null);
+          });
+        });
+      }
+
+      function ordoLineHTML(med, pos){
+        return '<div class="ordo-line"><input class="ol-med" placeholder="Médicament (ex. : Paracétamol 1 g)" value="'+esc(med || "")+'">'+
+          '<input class="ol-pos" placeholder="Posologie (ex. : 1 cp × 3 / jour, 5 jours)" value="'+esc(pos || "")+'">'+
+          '<button type="button" class="icon-btn ol-del" aria-label="Retirer ce médicament"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>';
+      }
+      function bindOrdoLines(){
+        $("ordo-lines").querySelectorAll(".ol-del").forEach(function(btn){
+          btn.onclick = function(){ btn.closest(".ordo-line").remove(); };
+        });
+      }
+      function openConsultationForm(existing, fromAppt, presetPatientId){
+        var c = existing || {
+          patientId: fromAppt ? fromAppt.patientId : (presetPatientId || (state.patients[0] && state.patients[0].id) || ""),
+          date: todayStr(), heure: fromAppt ? fromAppt.heure : new Date().toTimeString().slice(0,5),
+          motif: fromAppt ? fromAppt.motif : "", diagnostic:"", notes:"",
+          ordonnance: [], prix: state.settings.defaultPrice || 200, paye:false
+        };
+        var lines = (c.ordonnance && c.ordonnance.length ? c.ordonnance : [{}]).map(function(o){ return ordoLineHTML(o.medicament, o.posologie); }).join("");
+        openModal(
+          "<h3>"+(existing ? "Modifier la consultation" : "Nouvelle consultation")+"</h3><div class='m-sub'>Compte rendu, ordonnance et facturation.</div>"+
+          "<form id='consult-form'>"+
+          "<div class='field'><label for='cf-patient'>Patient</label><select id='cf-patient' required>"+patientOptions(c.patientId)+"</select></div>"+
+          "<div class='form-grid'>"+
+          "<div class='field'><label for='cf-date'>Date</label><input id='cf-date' type='date' required value='"+esc(c.date)+"'></div>"+
+          "<div class='field'><label for='cf-heure'>Heure</label><input id='cf-heure' type='time' required value='"+esc(c.heure || "10:00")+"'></div>"+
+          "</div>"+
+          "<div class='field'><label for='cf-motif'>Motif de la consultation</label><input id='cf-motif' required value='"+esc(c.motif)+"'></div>"+
+          "<div class='field'><label for='cf-diag'>Diagnostic</label><textarea id='cf-diag' required>"+esc(c.diagnostic)+"</textarea></div>"+
+          "<div class='field'><label for='cf-notes'>Notes du médecin</label><textarea id='cf-notes' placeholder='Observations, examens, conduite à tenir…'>"+esc(c.notes)+"</textarea></div>"+
+          "<div class='field'><label>Ordonnance — médicaments prescrits</label><div id='ordo-lines'>"+lines+"</div>"+
+          "<button type='button' class='btn ghost small' id='ordo-add'>+ Ajouter un médicament</button></div>"+
+          "<div class='form-grid'>"+
+          "<div class='field'><label for='cf-prix'>Prix de la consultation (DH)</label><input id='cf-prix' type='number' min='0' step='10' required value='"+esc(c.prix)+"'></div>"+
+          "<div class='field'><label for='cf-paye'>Paiement</label><select id='cf-paye'><option value='false'"+(!c.paye ? " selected" : "")+">Impayé</option><option value='true'"+(c.paye ? " selected" : "")+">Payé</option></select></div>"+
+          "</div>"+
+          "<div class='modal-actions'><button type='button' class='btn ghost' id='cf-cancel'>Annuler</button><button type='submit' class='btn'>"+(existing ? "Enregistrer" : "Enregistrer la consultation")+"</button></div>"+
+          "</form>", true
+        );
+        bindOrdoLines();
+        $("ordo-add").onclick = function(){
+          $("ordo-lines").insertAdjacentHTML("beforeend", ordoLineHTML("", ""));
+          bindOrdoLines();
+        };
+        $("cf-cancel").onclick = closeModal;
+        $("consult-form").addEventListener("submit", function(e){
+          e.preventDefault();
+          var ordo = [];
+          $("ordo-lines").querySelectorAll(".ordo-line").forEach(function(row){
+            var med = row.querySelector(".ol-med").value.trim();
+            var pos = row.querySelector(".ol-pos").value.trim();
+            if(med) ordo.push({medicament: med, posologie: pos});
+          });
+          var data = {
+            patientId: $("cf-patient").value, date: $("cf-date").value, heure: $("cf-heure").value,
+            motif: $("cf-motif").value.trim(), diagnostic: $("cf-diag").value.trim(),
+            notes: $("cf-notes").value.trim(), ordonnance: ordo,
+            prix: parseInt($("cf-prix").value, 10) || 0, paye: $("cf-paye").value === "true"
+          };
+          if(existing){
+            Object.keys(data).forEach(function(k){ existing[k] = data[k]; });
+            toast("Consultation mise à jour.");
+          } else {
+            data.id = uid();
+            state.consultations.push(data);
+            if(fromAppt){ fromAppt.statut = "termine"; }
+            toast("Consultation enregistrée.");
+          }
+          save(); closeModal();
+          if($("view-consultations").classList.contains("active")) renderConsultations();
+          else if($("view-patients").classList.contains("active") && currentPatientId) renderPatientDetail();
+          else if($("view-agenda").classList.contains("active")) renderAgenda();
+          else renderDashboard();
+          applyBranding();
+        });
+      }
+
+      /* ---------- Ordonnance ---------- */
+      function ordonnanceHTML(c){
+        var p = patientById(c.patientId);
+        var s = state.settings;
+        var items = (c.ordonnance || []).map(function(o){
+          return "<li><strong>"+esc(o.medicament)+"</strong>"+(o.posologie ? '<span class="pos">'+esc(o.posologie)+"</span>" : "")+"</li>";
+        }).join("");
+        return '<div class="ordo-doc">'+
+          '<div class="o-head"><div><div class="o-clinic">'+esc(s.clinic)+'</div><div style="font-size:13px;color:#44554f;">'+esc(s.address)+'<br>Tél. : '+esc(s.phone)+'</div></div>'+
+          '<div class="o-doc"><strong>'+esc(s.doctor)+'</strong><br>'+esc(s.spec)+'<br>Dakhla, Maroc</div></div>'+
+          '<h4>ORDONNANCE</h4>'+
+          '<div class="o-meta"><span>Patient : <strong>'+esc(p ? p.nom : "—")+'</strong>'+(p ? " · " + p.age + " ans" : "")+'</span><span>Date : <strong>'+fmtDateShort(c.date)+'</strong></span></div>'+
+          (c.diagnostic ? '<div style="margin-bottom:12px;font-size:13.5px;color:#44554f;">Motif : '+esc(c.motif)+' — '+esc(c.diagnostic)+'</div>' : '')+
+          (items ? "<ol>"+items+"</ol>" : '<p style="color:#44554f;">Aucun médicament prescrit.</p>')+
+          '<div class="o-sign">Signature et cachet<br><br><strong>'+esc(s.doctor)+'</strong></div>'+
+          '<div class="o-foot"><span>'+esc(s.clinic)+' — '+esc(s.address)+'</span><span>Tél. : '+esc(s.phone)+'</span></div>'+
+          '</div>';
+      }
+      function openOrdonnance(c){
+        openModal(
+          "<h3>Ordonnance</h3><div class='m-sub'>Aperçu du document à remettre au patient.</div>"+
+          ordonnanceHTML(c)+
+          "<div class='modal-actions'><button class='btn ghost' id='ordo-close'>Fermer</button>"+
+          "<button class='btn' id='ordo-download'>Télécharger l'ordonnance</button></div>", true
+        );
+        $("ordo-close").onclick = closeModal;
+        $("ordo-download").onclick = function(){
+          var p = patientById(c.patientId);
+          var cs = getComputedStyle(document.documentElement);
+          var acc = (cs.getPropertyValue("--accent") || "#16A34A").trim();
+          var ink = (cs.getPropertyValue("--ink") || "#111827").trim();
+          var doc = "<!doctype html><html lang='fr'><head><meta charset='utf-8'><title>Ordonnance — "+esc(p ? p.nom : "")+"</title><style>body{font-family:Georgia,serif;margin:40px;color:#1c2422}.ordo-doc .o-head{display:flex;justify-content:space-between;border-bottom:2.5px solid "+acc+";padding-bottom:12px;margin-bottom:16px}.o-clinic{font-weight:800;font-size:19px;color:"+ink+"}.o-doc{text-align:right;font-size:13px;color:#44554f}h4{text-align:center;letter-spacing:.22em;font-size:15px}.o-meta{display:flex;justify-content:space-between;margin-bottom:14px;font-size:13.5px}ol li{margin-bottom:9px}.pos{color:#44554f;display:block;font-size:13px}.o-sign{text-align:right;margin-top:26px}.o-foot{border-top:1px solid #cfd8d4;padding-top:10px;display:flex;justify-content:space-between;font-size:12.5px;color:#5c6f69;margin-top:22px}</style></head><body>"+ordonnanceHTML(c)+"</body></html>";
+          var blob = new Blob([doc], {type:"text/html"});
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "ordonnance-" + (p ? p.nom.replace(/\s+/g,"-").toLowerCase() : "patient") + "-" + c.date + ".html";
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+        };
+      }
+
+      /* ---------- Caisse ---------- */
+      function renderCaisse(){
+        $("caisse-date").value = caisseFilter || "";
+        var list = state.consultations.filter(function(c){ return !caisseFilter || c.date === caisseFilter; })
+          .sort(function(a,b){ return (b.date+b.heure) < (a.date+a.heure) ? -1 : 1; });
+        var encaisse = list.filter(function(c){ return c.paye; }).reduce(function(s,c){ return s + (Number(c.prix)||0); }, 0);
+        var attente = list.filter(function(c){ return !c.paye; }).reduce(function(s,c){ return s + (Number(c.prix)||0); }, 0);
+        $("caisse-encaisse").textContent = money(encaisse);
+        $("caisse-attente").textContent = money(attente);
+        $("caisse-total").textContent = money(encaisse + attente);
+        $("caisse-empty").hidden = list.length > 0;
+        $("caisse-tbody").innerHTML = list.map(function(c){
+          var p = patientById(c.patientId);
+          return '<tr><td data-l="Date">'+fmtDateShort(c.date)+'</td>'+
+            '<td data-l="Patient"><strong>'+esc(p ? p.nom : "—")+'</strong></td>'+
+            '<td data-l="Consultation">'+esc(c.motif)+'</td>'+
+            '<td data-l="Montant"><strong>'+money(c.prix)+'</strong></td>'+
+            '<td data-l="Statut">'+(c.paye ? '<span class="pill paye">Payé</span>' : '<span class="pill impaye">Impayé</span>')+'</td>'+
+            '<td><button class="btn '+(c.paye ? "ghost" : "")+' small" data-pay="'+c.id+'">'+(c.paye ? "Marquer impayé" : "Marquer payé")+'</button></td></tr>';
+        }).join("");
+        $("caisse-tbody").querySelectorAll("[data-pay]").forEach(function(btn){
+          btn.addEventListener("click", function(){
+            var c = state.consultations.filter(function(x){ return x.id === btn.dataset.pay; })[0];
+            if(c){ c.paye = !c.paye; save(); renderCaisse(); toast(c.paye ? "Paiement encaissé." : "Marqué comme impayé."); }
+          });
+        });
+      }
+      $("caisse-date").addEventListener("change", function(){ caisseFilter = $("caisse-date").value || null; renderCaisse(); });
+      $("caisse-all").addEventListener("click", function(){ caisseFilter = null; renderCaisse(); });
+
+      /* ---------- Paramètres ---------- */
+      function renderSettings(){
+        $("set-clinic").value = state.settings.clinic || "";
+        $("set-doctor").value = state.settings.doctor || "";
+        $("set-spec").value = state.settings.spec || "";
+        $("set-address").value = state.settings.address || "";
+        $("set-phone").value = state.settings.phone || "";
+        $("set-price").value = state.settings.defaultPrice || 200;
+        applyTheme(currentTheme());
+      }
+      $("settings-form").addEventListener("submit", function(e){
+        e.preventDefault();
+        state.settings.clinic = $("set-clinic").value.trim();
+        state.settings.doctor = $("set-doctor").value.trim();
+        state.settings.spec = $("set-spec").value.trim();
+        state.settings.address = $("set-address").value.trim();
+        state.settings.phone = $("set-phone").value.trim();
+        state.settings.defaultPrice = parseInt($("set-price").value, 10) || 200;
+        save(); applyBranding();
+        toast("Paramètres enregistrés.");
+      });
+      $("btn-reset").addEventListener("click", function(){
+        confirmModal("Réinitialiser la démonstration ?", "Toutes les données actuelles (patients, rendez-vous, consultations) seront remplacées par les données de démonstration d'origine.", "Réinitialiser", function(){
+          state = seed(); save(); currentPatientId = null; agendaDate = todayStr(); caisseFilter = todayStr();
+          applyBranding(); renderSettings(); renderDashboard();
+          toast("Données de démonstration restaurées.");
+        });
+      });
+
+      /* ---------- Header buttons ---------- */
+      $("dash-btn-rdv").addEventListener("click", function(){ openAppointmentForm(todayStr()); });
+      $("agenda-btn-rdv").addEventListener("click", function(){ openAppointmentForm(agendaDate); });
+      $("dash-btn-patient").addEventListener("click", function(){ openPatientForm(null); });
+      $("patients-btn-add").addEventListener("click", function(){ openPatientForm(null); });
+      $("consult-btn-add").addEventListener("click", function(){ openConsultationForm(null, null); });
+
+      /* ---------- Init ---------- */
+      applyTheme(currentTheme());
+      save();
+      applyBranding();
+      renderDashboard();
+    })();
+    </script>
+  </body>
+</html>
